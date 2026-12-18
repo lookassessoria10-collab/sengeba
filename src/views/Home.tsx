@@ -9,22 +9,6 @@ export const PDF_HREF = './SENGE-BA-2024-2027.pdf';
 const PREVIEWS = [6, 12, 17];
 const QUESTIONS = [6, 11, 15, 17];
 
-/** Linha de desenho técnico que atravessa a abertura e marca os anos (jun 2024 a dez 2026; 2027 tracejado). */
-function HeroLine() {
-  return (
-    <div className="hero-line" aria-hidden="true">
-      <span className="hl-base" />
-      <span className="hl-solid" />
-      <span className="hl-dash" />
-      {['8.75%', '35%', '61.25%', '87.5%'].map((l) => (
-        <span key={l} className="hl-tick" style={{ left: l }} />
-      ))}
-      <span className="hl-dot" style={{ left: '12%' }} />
-      <span className="hl-dot hl-dot--red" style={{ left: '65%' }} />
-    </div>
-  );
-}
-
 export function Home() {
   const [res, setRes] = useState<ResumePoint | null>(null);
   useEffect(() => setRes(resume.get()), []);
@@ -32,24 +16,18 @@ export function Home() {
   return (
     <div className="home">
       <section className="hero" aria-labelledby="home-title">
-        <HeroLine />
-        <div className="hero-years" aria-hidden="true">
-          <span style={{ left: '8.75%' }}>2024</span>
-          <span style={{ left: '35%' }}>2025</span>
-          <span style={{ left: '61.25%' }}>2026</span>
-          <span style={{ left: '87.5%' }}>2027</span>
-        </div>
         <div className="hero-grid">
           <div className="hero-text">
             <div className="hero-brands">
               <img src="./marca/senge-ba-branca.png" alt="SENGE-BA, Sindicato dos Engenheiros da Bahia" className="logo logo--hero" />
               <span className="hero-x" aria-hidden="true" />
-              <span className="hero-look">Look Assessoria de Comunicação</span>
+              <img src="./marca/look-branca.png" alt="Look Assessoria de Comunicação" className="logo logo--look" />
             </div>
+            <p className="hero-kicker">Balanço da comunicação</p>
             <h1 id="home-title" className="hero-title">
               A voz da engenharia na Bahia
             </h1>
-            <p className="hero-period">Balanço de junho de 2024 a dezembro de 2026 e propostas para 2027</p>
+            <p className="hero-period">Junho de 2024 a dezembro de 2026 e propostas para 2027</p>
             <p className="hero-phrase">Como uma informação publicada pelo sindicato chega a quem precisa de orientação.</p>
             <div className="hero-cta">
               <a className="btn btn--primary btn--xl" href="#guia">

@@ -31,7 +31,16 @@ export type Layout =
   | 'proposta'
   | 'decisao';
 
-export type Tone = 'escuro' | 'claro' | 'papel';
+export type Tone = 'escuro' | 'claro' | 'vermelho';
+
+/** Ilustração que ocupa uma faixa inteira da lâmina, à esquerda ou à direita. */
+export interface SlideImage {
+  src: string;
+  alt: string;
+  side: 'left' | 'right';
+  /** Largura da faixa, em porcentagem da lâmina. */
+  width: number;
+}
 
 export interface SlideLink {
   /** Trecho do texto que recebe o link. */
@@ -69,8 +78,10 @@ export interface Slide {
   id: string;
   n: number;
   chapter: ChapterId;
-  /** Ano ou canal que antecede o título. */
-  kicker?: string;
+  /** Seção mostrada no cabeçalho da lâmina, ao lado do número. */
+  kicker: string;
+  /** Complemento do cabeçalho: período, canal ou endereço. */
+  sub?: string;
   title: string;
   /** Pergunta usada nos atalhos da página inicial. */
   question?: string;
@@ -83,6 +94,7 @@ export interface Slide {
   status: Status[];
   layout: Layout;
   tone: Tone;
+  image?: SlideImage;
 }
 
 export interface Video {

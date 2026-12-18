@@ -157,17 +157,14 @@ const EXPECTED = {
 
     // Lâminas interativas
     await page.goto(base + '#s/06');
-    await page.click('button:has-text("Diagnóstico de 2024")');
-    check(await page.locator('.stage .site-state--antes').isVisible(), 'lâmina 06 mostra o diagnóstico de 2024');
-    check(!(await page.locator('.stage .site-state--depois').count()), 'lâmina 06 alterna para um estado');
-    await page.click('button:has-text("Serviços de hoje")');
-    check(await page.locator('.stage .site-state--depois').isVisible(), 'lâmina 06 mostra os serviços de hoje');
+    await page.waitForSelector('.stage .slide[data-slide="6"]');
+    check(await page.locator('.stage .state--antes').isVisible(), 'lâmina 06 mostra o diagnóstico de 2024');
+    check(await page.locator('.stage .state--depois').isVisible(), 'lâmina 06 mostra a página depois da atualização');
+    check(await page.locator('.stage .slide-img img').evaluate((i) => i.complete && i.naturalWidth > 0), 'lâmina 06 carrega a ilustração');
     await page.goto(base + '#s/08');
-    await page.click('.stage .segmented button:has-text("em andamento")');
-    check((await page.locator('.stage .l-08-col.is-dim').count()) === 2, 'lâmina 08 destaca o grupo em andamento');
-    check((await page.locator('.stage .sq--entregue').count()) === 8, 'lâmina 08: 8 concluídas');
-    check((await page.locator('.stage .sq--em-andamento').count()) === 2, 'lâmina 08: 2 em andamento');
-    check((await page.locator('.stage .sq--prevista').count()) === 4, 'lâmina 08: 4 previstas');
+    const counts = await page.locator('.stage .count-n').allTextContents();
+    check(counts.join(',') === '8,2,4', `lâmina 08: 8 concluídas, 2 em andamento, 4 previstas (${counts})`);
+    check((await page.locator('.stage .count--entregue, .stage .count--em-andamento, .stage .count--prevista').count()) === 3, 'lâmina 08 separa os três grupos');
     await page.goto(base + '#s/12');
     const t12 = await page.locator('.stage .slide').innerText();
     check(t12.includes('746') && t12.includes('1.020') && !/%/.test(t12), 'lâmina 12: 746 e 1.020 sem taxa de crescimento');
@@ -319,10 +316,10 @@ const EXPECTED = {
   /* ───── Redução de movimento ───── */
   {
     const { ctx, page } = await newPage({ width: 1280, height: 720 }, { reducedMotion: 'reduce' });
-    await page.goto(base + '#s/01');
-    await page.waitForTimeout(100);
-    const dur = await page.evaluate(() => getComputedStyle(document.querySelector('.draw')).animationDuration);
-    check(parseFloat(dur) < 0.01, `animações desativadas com redução de movimento (${dur})`);
+    await page.goto(base + '#');
+    await page.waitForSelector('.preview');
+    const dur = await page.evaluate(() => getComputedStyle(document.querySelector('.preview')).transitionDuration);
+    check(parseFloat(dur) < 0.01, `transições desativadas com redução de movimento (${dur})`);
     await ctx.close();
   }
 

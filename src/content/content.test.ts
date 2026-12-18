@@ -35,7 +35,7 @@ describe('fonte de conteúdo', () => {
 
   it('coloca cada link no trecho indicado e traz fonte nas lâminas de dados', () => {
     for (const s of slides) {
-      const raw = s.blocks.map((b) => `${b.label ?? ''} ${b.text}`).join(' ');
+      const raw = (s.sub ?? '') + ' ' + s.blocks.map((b) => `${b.label ?? ''} ${b.value ?? ''} ${b.text}`).join(' ');
       for (const l of s.links) if (!/instagram/.test(l.href)) expect(raw).toContain(`](${l.href})`);
       if (s.status.includes('dado')) expect(s.source).toBeTruthy();
     }

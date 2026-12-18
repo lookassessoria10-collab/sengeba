@@ -1,21 +1,25 @@
 :root {
-  --marinho: #121e60;
-  --noite: #081331;
+  --marinho: #0b2152;
+  --noite: #08183f;
   --branco: #ffffff;
-  --papel: #f3f5fa;
-  --vermelho: #cf1526;
-  --tinta: #0b1640;
-  --cinza: #4a5378; /* 7,4:1 sobre papel */
-  --linha: #c5cbe0;
-  --linha-forte: #8c95b8;
-  --azul-claro: #aeb9e6; /* 9:1 sobre noite */
-  --azul-medio: #3a4a9a;
-  --vermelho-claro: #ff8a93; /* para texto sobre fundo escuro */
+  --creme: #fbf7f0;
+  --papel: #f3eee5;
+  --vermelho: #ce291d; /* 5,1:1 sobre creme */
+  --vermelho-fundo: #b52218;
+  --coral: #ff634b; /* para destaque sobre o marinho */
+  --tinta: #0b2152;
+  --cinza: #4b5675; /* 7:1 sobre creme */
+  --linha: #d8d2c8;
+  --linha-forte: #b9b2a6;
+  --azul-claro: #c7d3f0; /* texto corrido sobre o marinho */
+  --azul-medio: #97b3dd;
+  --vermelho-claro: #ff8a78;
 
-  --sans: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --sans: 'DM Sans Variable', 'DM Sans', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --display: 'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  --focus: 0 0 0 3px var(--branco), 0 0 0 6px var(--vermelho);
+  --focus: 0 0 0 3px var(--creme), 0 0 0 6px var(--vermelho);
   color-scheme: light;
 }
 
@@ -33,10 +37,11 @@ html {
 body {
   margin: 0;
   font-family: var(--sans);
+  font-variation-settings: 'opsz' 14;
   font-size: 1rem;
   line-height: 1.5;
   color: var(--tinta);
-  background: var(--papel);
+  background: var(--creme);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
@@ -96,18 +101,17 @@ a {
   justify-content: center;
   gap: 0.5em;
   min-height: 44px;
-  padding: 0.55em 1.1em;
+  padding: 0.6em 1.3em;
   border: 1.5px solid currentColor;
-  border-radius: 2px;
+  border-radius: 999px;
   background: transparent;
   font-weight: 600;
-  font-stretch: 95%;
   text-decoration: none;
   cursor: pointer;
   line-height: 1.2;
 }
 .btn:hover {
-  background: rgba(18, 30, 96, 0.08);
+  background: rgba(11, 33, 82, 0.07);
 }
 .btn--primary {
   background: var(--marinho);
@@ -115,7 +119,8 @@ a {
   color: var(--branco);
 }
 .btn--primary:hover {
-  background: var(--noite);
+  background: var(--vermelho);
+  border-color: var(--vermelho);
 }
 .btn--ghost {
   border-color: transparent;
@@ -123,8 +128,8 @@ a {
   text-underline-offset: 3px;
 }
 .btn--xl {
-  font-size: 1.2rem;
-  padding: 0.8em 1.4em;
+  font-size: 1.15rem;
+  padding: 0.85em 1.6em;
 }
 .btn:disabled {
   opacity: 0.4;
@@ -135,8 +140,8 @@ a {
   display: block;
   font-family: var(--mono);
   font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-weight: 400;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cinza);
 }
@@ -144,9 +149,9 @@ a {
 .kicker {
   margin: 0;
   font-family: var(--mono);
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--vermelho);
 }
@@ -162,9 +167,9 @@ a {
   align-items: center;
   gap: 0.55em;
   font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.2;
   white-space: nowrap;
@@ -172,9 +177,10 @@ a {
 .tag::before {
   content: '';
   flex: none;
-  width: 0.85em;
-  height: 0.85em;
+  width: 0.8em;
+  height: 0.8em;
   border: 1.5px solid currentColor;
+  border-radius: 50%;
 }
 .tag--entregue::before {
   background: currentColor;
@@ -193,11 +199,12 @@ a {
   border-width: 1.5px;
 }
 .tag--dado::before {
-  border-radius: 50%;
   background: currentColor;
+  transform: scale(0.6);
 }
 .tag--decisao::before {
-  transform: rotate(45deg) scale(0.85);
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.8);
   background: currentColor;
 }
 .tag--contexto::before {

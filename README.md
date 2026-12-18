@@ -24,8 +24,8 @@ npm run preview      # serve dist/ em http://localhost:4173/
 
 - `src/content/slides.ts`: fonte única das 22 lâminas (id estável, capítulo, título, blocos de texto, dados, fonte, links, status e tipo de composição). Links no texto usam `[rótulo](url)`.
 - `src/content/extras.ts`: vídeos do acervo, iniciativas de Prioridades de 2027 e percursos do guia.
-- `src/slides/compositions.tsx`: composição visual de cada lâmina. `src/slides/charts.tsx`: gráficos em SVG.
-- `src/styles/`: `base.css` (cores e tipos), `slides.css` (lâminas 16:9), `app.css` (telas), `print.css` (PDF).
+- `src/slides/compositions.tsx`: composição visual de cada lâmina. `src/slides/charts.tsx`: gráficos em HTML e CSS.
+- `src/styles/`: `base.css` (cores creme, marinho e vermelho; DM Sans, Archivo condensada na capa e IBM Plex Mono nos cabeçalhos), `slides.css` (lâminas 16:9), `app.css` (telas), `print.css` (PDF).
 
 Depois de mudar o conteúdo, rode `npm run release` e publique o PDF novo junto com o site.
 
@@ -50,6 +50,7 @@ Ou importe o repositório no painel da Vercel com o preset Vite.
 ## Arquivos e pendências
 
 - Marca: `public/marca/senge-ba-branca.png` e `senge-ba-cor.png`, recortadas das versões oficiais fornecidas, sem alterar proporções.
-- Look Assessoria aparece em texto (sem arquivo de marca).
-- Sem fotografias: nenhuma imagem de associados ou telas históricas foi usada. Fotos autorizadas podem entrar depois.
+- Look Assessoria: `public/marca/look-branca.png` foi recortada da capa de referência em baixa resolução. Troque pelo arquivo oficial (SVG ou PNG grande) com o mesmo nome.
+- Ilustrações: `public/ilustracoes/*.jpg`, recortadas das lâminas de referência (01, 04, 06, 09, 12, 18 e 20). São ilustrações, não fotos de associados nem telas históricas. Cada lâmina indica a imagem, o lado e a largura em `image` dentro de `slides.ts`.
+- As lâminas 21 e 22 não estavam na referência e seguem o mesmo estilo.
 - Miniaturas do acervo vêm de `i.ytimg.com`; se não carregarem, aparece a alternativa tipográfica.

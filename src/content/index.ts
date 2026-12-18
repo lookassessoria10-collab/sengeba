@@ -43,7 +43,7 @@ export function plain(text: string) {
 
 /** Todo o texto de uma lâmina, para busca e leitura. */
 export function slideText(s: Slide): string {
-  const parts: string[] = [s.kicker ?? '', s.title];
+  const parts: string[] = [s.kicker, plain(s.sub ?? ''), s.title];
   for (const b of s.blocks) {
     parts.push(plain(b.label ?? ''), b.value ?? '', plain(b.text));
   }

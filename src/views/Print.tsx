@@ -21,10 +21,6 @@ export function Print() {
           img.complete ? Promise.resolve() : new Promise<void>((r) => ((img.onload = () => r()), (img.onerror = () => r()))),
         ),
       );
-      // Espera o desenho do 90 calcular seus nove pontos.
-      for (let i = 0; i < 50 && !document.querySelector('.ninety[data-ready="true"]'); i++) {
-        await new Promise((r) => setTimeout(r, 20));
-      }
       if (!cancelled) window.__PRINT_READY__ = true;
     };
     void ready();
