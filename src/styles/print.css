@@ -1,0 +1,68 @@
+/* Rota de impressão: uma lâmina de 16 × 9 polegadas por página. */
+@page {
+  size: 16in 9in;
+  margin: 0;
+}
+
+.print-route,
+.print-route body {
+  margin: 0;
+  padding: 0;
+  background: var(--branco);
+}
+
+.print-deck {
+  width: 16in;
+  margin: 0 auto;
+}
+
+.print-page {
+  width: 16in;
+  height: 9in;
+  overflow: hidden;
+  break-after: page;
+  page-break-after: always;
+}
+.print-page:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}
+.print-page .slide-frame {
+  width: 16in;
+  height: 9in;
+}
+
+@media print {
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .draw {
+    stroke-dashoffset: 0 !important;
+  }
+  .skip,
+  .deck-top,
+  .deck-bottom,
+  .trail,
+  .side-arrow,
+  .segmented {
+    display: none !important;
+  }
+}
+
+@media screen {
+  .print-route body {
+    background: #555;
+  }
+  .print-route .print-page {
+    margin: 0 auto 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+}

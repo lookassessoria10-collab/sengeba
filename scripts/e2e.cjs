@@ -1,0 +1,336 @@
+/*
+ * Testes de ponta a ponta no build de produção (dist/).
+ * Uso: npm run build && npm run e2e   (capturas em test-results/)
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const { serve } = require('./serve.cjs');
+
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  ({ chromium } = require('@playwright/test'));
+}
+
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.join(ROOT, 'test-results');
+fs.mkdirSync(OUT, { recursive: true });
+
+let failures = 0;
+let passes = 0;
+function check(cond, msg) {
+  if (cond) {
+    passes++;
+    console.log('  ok  ', msg);
+  } else {
+    failures++;
+    console.log('  FALHA', msg);
+  }
+}
+
+const EXPECTED = {
+  'entregas/3': [1, 3, 6, 8, 22],
+  'entregas/8': [1, 3, 4, 5, 6, 7, 8, 9, 12, 22],
+  'resultados/8': [1, 9, 10, 11, 12, 13, 14, 15, 16, 22],
+  'projetos-2027/8': [1, 7, 12, 16, 17, 18, 19, 20, 21, 22],
+};
+
+(async () => {
+  const server = await serve(path.join(ROOT, 'dist'));
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+
+  const newPage = async (viewport, extra = {}) => {
+    const ctx = await browser.newContext({ viewport, ...extra });
+    const page = await ctx.newPage();
+    page.errors = [];
+    page.on('pageerror', (e) => page.errors.push(e.message));
+    page.on('console', (m) => {
+      if (m.type() === 'error' && !/ytimg|youtube|ERR_|Failed to load resource/.test(m.text())) page.errors.push(m.text());
+    });
+    // Rede externa (miniaturas e vídeos) fica fora do teste.
+    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+    return { ctx, page };
+  };
+
+  const hash = (page) => page.evaluate(() => location.hash);
+  const noHScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+
+  /* ───── Desktop 1440 × 900 ───── */
+  console.log('\n1440 × 900');
+  {
+    const { ctx, page } = await newPage({ width: 1440, height: 900 });
+    await page.goto(base);
+    await page.waitForSelector('.hero-title');
+    check((await page.locator('.hero-previews .preview').count()) === 3, 'abertura com três prévias');
+    const prevIds = await page.locator('.hero-previews .slide').evaluateAll((els) => els.map((e) => e.dataset.slide));
+    check(prevIds.join(',') === '6,12,17', `prévias geradas pelas lâminas 06, 12 e 17 (${prevIds})`);
+    for (const t of ['Apresentação completa', 'Sumário', 'Acervo em vídeo', 'Prioridades de 2027', 'Baixar PDF']) {
+      check((await page.locator('.access-list a', { hasText: t }).count()) === 1, `acesso: ${t}`);
+    }
+    const qs = await page.locator('.question-list a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    check(qs.join(',') === '#s/06,#s/11,#s/15,#s/17', `atalhos em pergunta: ${qs}`);
+    check(await noHScroll(page), 'sem rolagem horizontal');
+    await page.screenshot({ path: path.join(OUT, 'inicio-1440.png') });
+
+    // Guia e percurso
+    await page.click('text=O que você quer ver hoje?');
+    check((await hash(page)) === '#guia', 'ação principal abre #guia');
+    await page.check('input[value="resultados"]');
+    await page.check('input[name="duration"][value="8"]');
+    const seqTxt = await page.locator('.guide-seq li .toc-n').allTextContents();
+    check(seqTxt.map(Number).join(',') === EXPECTED['resultados/8'].join(','), `guia mostra a sequência de Resultados 8 min: ${seqTxt}`);
+    await page.screenshot({ path: path.join(OUT, 'guia-1440.png') });
+    await page.click('button:has-text("Começar o percurso")');
+    check((await hash(page)) === '#percurso/resultados/8/1', 'percurso começa na etapa 1');
+    check((await page.locator('.trail-steps a').count()) === 10, 'percurso com dez lâminas');
+    await page.keyboard.press('ArrowRight');
+    check((await hash(page)) === '#percurso/resultados/8/2', 'seta avança no percurso');
+    check((await page.locator('.slide-frame--screen .slide').getAttribute('data-slide')) === '9', 'etapa 2 = lâmina 09');
+    check((await page.locator('.trail-count').textContent()).trim() === '2 de 10', 'progresso do percurso 2 de 10');
+    await page.screenshot({ path: path.join(OUT, 'percurso-1440.png') });
+    await page.goBack();
+    check((await hash(page)) === '#percurso/resultados/8/1', 'Voltar do navegador retorna à etapa anterior');
+    await page.goForward();
+    await page.click('text=Sair do percurso');
+    check((await hash(page)) === '#s/09', 'Sair do percurso leva à mesma lâmina na apresentação integral');
+    for (const k of Object.keys(EXPECTED)) {
+      await page.goto(base + '#percurso/' + k + '/1');
+      const steps = await page.locator('.trail-steps a').allTextContents();
+      check(steps.map(Number).join(',') === EXPECTED[k].join(','), `percurso ${k}: ${steps.join(' ')}`);
+    }
+    // Fim do percurso
+    await page.goto(base + '#percurso/entregas/3/5');
+    await page.click('button:has-text("Concluir percurso")');
+    check((await hash(page)) === '#percurso/entregas/3/fim', 'Concluir percurso mostra o fim');
+    check((await page.locator('.trail-end a[href="#s/01"]').count()) === 1, 'fim oferece apresentação integral');
+
+    // Apresentação, link direto e recarga
+    await page.goto(base + '#s/12');
+    await page.waitForSelector('.slide[data-slide="12"]');
+    await page.reload();
+    check((await page.locator('.stage .slide').getAttribute('data-slide')) === '12', 'recarga mantém #s/12');
+    check((await page.locator('.deck-chapter-t').textContent()).includes('O acervo do YouTube'), 'capítulo no topo');
+    check((await page.locator('.chap-seg').count()) === 5, 'barra segmentada com cinco capítulos');
+    const box = await page.locator('.stage-inner').boundingBox();
+    check(box && Math.abs(box.width / box.height - 16 / 9) < 0.02, `lâmina em 16:9 (${box && (box.width / box.height).toFixed(3)})`);
+    check(box && box.y >= 0 && box.y + box.height <= 900, 'lâmina inteira visível');
+    await page.screenshot({ path: path.join(OUT, 'lamina12-1440.png') });
+    await page.keyboard.press('ArrowRight');
+    check((await hash(page)) === '#s/13', 'seta direita avança');
+    await page.keyboard.press('ArrowLeft');
+    check((await hash(page)) === '#s/12', 'seta esquerda volta');
+    await page.click('button:has-text("Próxima")');
+    check((await hash(page)) === '#s/13', 'botão Próxima');
+    await page.click('button:has-text("Anterior")');
+    await page.click('.side-arrow--next');
+    check((await hash(page)) === '#s/13', 'seta lateral');
+    await page.goBack();
+    check((await hash(page)) === '#s/12', 'Voltar do navegador entre lâminas');
+
+    // Teclas S, Z, F, Esc
+    await page.keyboard.press('s');
+    check(await page.locator('dialog.toc-dialog[open]').isVisible(), 'S abre o sumário');
+    await page.keyboard.type('sindicato');
+    check((await hash(page)) === '#s/12', 'digitar na busca não dispara atalhos');
+    check((await page.locator('dialog .toc-list li').count()) > 0, 'busca dentro do sumário');
+    await page.keyboard.press('Escape');
+    check(!(await page.locator('dialog.toc-dialog[open]').count()), 'Esc fecha o sumário');
+    check((await hash(page)) === '#s/12', 'Esc no sumário não sai da apresentação');
+    await page.keyboard.press('z');
+    check(await page.locator('.deck.is-zoomed').count(), 'Z amplia');
+    await page.keyboard.press('Escape');
+    check(!(await page.locator('.deck.is-zoomed').count()), 'Esc desfaz a ampliação');
+    await page.keyboard.press('f');
+    await page.waitForTimeout(300);
+    const fsOn = await page.evaluate(() => !!document.fullscreenElement);
+    check(fsOn, 'F entra em tela cheia');
+    if (fsOn) {
+      await page.keyboard.press('f');
+      await page.waitForTimeout(300);
+      check(!(await page.evaluate(() => !!document.fullscreenElement)), 'F sai da tela cheia');
+    }
+    await page.keyboard.press('Escape');
+    check((await hash(page)) === '#inicio', 'Esc sai da apresentação para o início');
+    check((await page.locator('.hero-resume').textContent()).includes('12'), 'início oferece retomar na lâmina 12');
+
+    // Lâminas interativas
+    await page.goto(base + '#s/06');
+    await page.click('button:has-text("Diagnóstico de 2024")');
+    check(await page.locator('.stage .site-state--antes').isVisible(), 'lâmina 06 mostra o diagnóstico de 2024');
+    check(!(await page.locator('.stage .site-state--depois').count()), 'lâmina 06 alterna para um estado');
+    await page.click('button:has-text("Serviços de hoje")');
+    check(await page.locator('.stage .site-state--depois').isVisible(), 'lâmina 06 mostra os serviços de hoje');
+    await page.goto(base + '#s/08');
+    await page.click('.stage .segmented button:has-text("em andamento")');
+    check((await page.locator('.stage .l-08-col.is-dim').count()) === 2, 'lâmina 08 destaca o grupo em andamento');
+    check((await page.locator('.stage .sq--entregue').count()) === 8, 'lâmina 08: 8 concluídas');
+    check((await page.locator('.stage .sq--em-andamento').count()) === 2, 'lâmina 08: 2 em andamento');
+    check((await page.locator('.stage .sq--prevista').count()) === 4, 'lâmina 08: 4 previstas');
+    await page.goto(base + '#s/12');
+    const t12 = await page.locator('.stage .slide').innerText();
+    check(t12.includes('746') && t12.includes('1.020') && !/%/.test(t12), 'lâmina 12: 746 e 1.020 sem taxa de crescimento');
+
+    // Sumário e busca sem acento
+    await page.goto(base + '#sumario');
+    check((await page.locator('.toc-list li').count()) === 22, 'sumário lista 22 lâminas');
+    await page.fill('input[type="search"]', 'politecnica');
+    const hits = await page.locator('.toc-list a .toc-n').allTextContents();
+    check(hits.includes('10'), `busca ignora acentos (politecnica → ${hits})`);
+    check((await page.locator('.toc-snippet mark').count()) > 0, 'trecho com destaque');
+    await page.reload();
+    check((await page.inputValue('input[type="search"]')) === 'politecnica', 'busca mantida na recarga');
+    await page.fill('input[type="search"]', 'zzqxw');
+    check(await page.locator('.toc-empty').isVisible(), 'estado vazio da busca');
+    await page.click('.toc-empty button:has-text("Limpar busca")');
+    check((await page.locator('.toc-list li').count()) === 22, 'limpar busca restaura o sumário');
+    await page.fill('input[type="search"]', 'ASSEMBLEIA');
+    const hitsA = await page.locator('.toc-list a .toc-n').allTextContents();
+    check(hitsA.includes('07'), 'busca sem diferenciar maiúsculas');
+    await page.screenshot({ path: path.join(OUT, 'sumario-1440.png') });
+
+    // Acervo
+    await page.goto(base + '#acervo');
+    check((await page.locator('.video').count()) === 6, 'acervo com seis vídeos');
+    check((await page.locator('iframe').count()) === 0, 'nenhum vídeo carregado antes do clique');
+    const yt = await page.locator('.video-links a', { hasText: 'Abrir no YouTube' }).evaluateAll((els) => els.map((e) => e.href));
+    check(yt.length === 6 && yt.every((h) => h.startsWith('https://www.youtube.com/watch?v=')), 'seis links Abrir no YouTube');
+    await page.waitForTimeout(300);
+    check((await page.locator('.video-fallback').count()) === 6, 'alternativa tipográfica quando a miniatura não carrega');
+    await page.screenshot({ path: path.join(OUT, 'acervo-1440.png') });
+    await page.locator('.video-load').first().click();
+    const src = await page.locator('iframe').first().getAttribute('src');
+    check(src && src.includes('youtube-nocookie.com/embed/') && !src.includes('autoplay'), 'vídeo carregado só após clique, sem reprodução automática');
+
+    // Prioridades
+    await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
+    await page.goto(base + '#prioridades');
+    const opts = page.locator('.prio-opt input');
+    await opts.nth(0).check();
+    await opts.nth(7).check();
+    await opts.nth(8).check();
+    check(await opts.nth(2).isDisabled(), 'no máximo três iniciativas');
+    await page.locator('.prio-order button[aria-label^="Subir"]').nth(2).click();
+    const order = await page.locator('.prio-order-t').allTextContents();
+    check(order[1] === 'Uma pergunta do interior', `ordenar a seleção (${order.join(' | ')})`);
+    await page.click('button:has-text("Copiar resumo")');
+    const clip = await page.evaluate(() => navigator.clipboard.readText());
+    check(clip.includes('1. 90 anos em nove histórias') && clip.includes('Próximos passos'), 'resumo copiado com próximos passos');
+    check(!/aprovad|votação coletiva|enviad/i.test(clip), 'resumo não indica aprovação, votação ou envio');
+    await page.reload();
+    check((await page.locator('.prio-order li').count()) === 3, 'seleção salva no navegador');
+    await page.screenshot({ path: path.join(OUT, 'prioridades-1440.png') });
+    await page.click('button:has-text("Limpar seleção")');
+    await page.reload();
+    check((await page.locator('.prio-order li').count()) === 0, 'limpar seleção');
+
+    // PDF servido
+    await page.goto(base);
+    const href = await page.locator('.access-list a', { hasText: 'Baixar PDF' }).getAttribute('href');
+    const resp = await page.request.get(new URL(href, base).toString());
+    const body = await resp.body();
+    check(resp.ok() && body.subarray(0, 5).toString() === '%PDF-', `Baixar PDF serve um PDF real (${Math.round(body.length / 1024)} KB)`);
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('.access-list a:has-text("Baixar PDF")')]);
+    check(dl.suggestedFilename() === 'SENGE-BA-2024-2027.pdf', `download com nome ${dl.suggestedFilename()}`);
+
+    // Rótulos acessíveis
+    const unnamed = await page.evaluate(async () => {
+      const out = [];
+      for (const h of ['#inicio', '#s/06', '#s/08', '#acervo', '#prioridades', '#guia']) {
+        location.hash = h;
+        await new Promise((r) => setTimeout(r, 150));
+        document.querySelectorAll('button, a[href], input').forEach((el) => {
+          const name = (el.getAttribute('aria-label') || el.textContent || el.labels?.[0]?.textContent || '').trim();
+          if (!name) out.push(`${h} ${el.outerHTML.slice(0, 80)}`);
+        });
+      }
+      return out;
+    });
+    check(unnamed.length === 0, `controles com nome acessível ${unnamed.join(' ; ')}`);
+    check(page.errors.length === 0, `sem erros de console ${page.errors.join(' ; ')}`);
+    await ctx.close();
+  }
+
+  /* ───── 1280 × 720 ───── */
+  console.log('\n1280 × 720');
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await page.goto(base);
+    check(await noHScroll(page), 'início sem rolagem horizontal');
+    await page.screenshot({ path: path.join(OUT, 'inicio-1280.png') });
+    for (const n of ['01', '07', '15', '17']) {
+      await page.goto(base + '#s/' + n);
+      await page.waitForSelector(`.stage .slide[data-slide="${Number(n)}"]`);
+      const box = await page.locator('.stage-inner').boundingBox();
+      check(box.y >= 0 && box.y + box.height <= 720 && box.x >= 0 && box.x + box.width <= 1280, `lâmina ${n} cabe em 1280 × 720`);
+      const ctrls = await page.locator('.deck-bottom').boundingBox();
+      check(ctrls.y + ctrls.height <= 720, `controles visíveis na lâmina ${n}`);
+    }
+    await page.screenshot({ path: path.join(OUT, 'lamina17-1280.png') });
+    await page.keyboard.press('Tab');
+    const focusVisible = await page.evaluate(() => {
+      const el = document.activeElement;
+      const cs = getComputedStyle(el);
+      return el !== document.body && (cs.outlineStyle !== 'none' || cs.boxShadow !== 'none');
+    });
+    check(focusVisible, 'foco visível com teclado');
+    check(page.errors.length === 0, `sem erros de console ${page.errors.join(' ; ')}`);
+    await ctx.close();
+  }
+
+  /* ───── Celular 390 × 844 ───── */
+  console.log('\n390 × 844');
+  {
+    const { ctx, page } = await newPage({ width: 390, height: 844 }, { hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+    await page.goto(base);
+    check(await noHScroll(page), 'início sem rolagem horizontal');
+    await page.screenshot({ path: path.join(OUT, 'inicio-390.png'), fullPage: true });
+    await page.goto(base + '#s/11');
+    await page.waitForSelector('.stage .slide[data-slide="11"]');
+    check(await noHScroll(page), 'apresentação sem rolagem horizontal');
+    check(await page.locator('.deck-reading .reading-title').isVisible(), 'texto real da lâmina abaixo do palco');
+    const vp = await page.evaluate(() => document.querySelector('meta[name=viewport]').content);
+    check(!/user-scalable=no|maximum-scale=1/.test(vp), 'zoom de pinça permitido');
+    await page.screenshot({ path: path.join(OUT, 'lamina11-390.png'), fullPage: true });
+    // Deslizar para a esquerda avança
+    const b = await page.locator('.stage').boundingBox();
+    const cdp = await ctx.newCDPSession(page);
+    const y = b.y + b.height / 2;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 330, y }] });
+    for (const x of [280, 200, 120]) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(200);
+    check((await hash(page)) === '#s/12', 'deslizar avança para a lâmina 12');
+    await page.click('.deck-tools a:has-text("Leitura")');
+    check((await hash(page)) === '#leitura/12', 'alternar para leitura vertical');
+    check((await page.locator('.reading-slide').count()) === 22, 'leitura com as 22 lâminas em texto');
+    await page.screenshot({ path: path.join(OUT, 'leitura-390.png') });
+    for (const h of ['#guia', '#sumario', '#acervo', '#prioridades']) {
+      await page.goto(base + h);
+      check(await noHScroll(page), `${h} sem rolagem horizontal`);
+    }
+    await page.goto(base + '#prioridades');
+    await page.screenshot({ path: path.join(OUT, 'prioridades-390.png'), fullPage: true });
+    check(page.errors.length === 0, `sem erros de console ${page.errors.join(' ; ')}`);
+    await ctx.close();
+  }
+
+  /* ───── Redução de movimento ───── */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 }, { reducedMotion: 'reduce' });
+    await page.goto(base + '#s/01');
+    await page.waitForTimeout(100);
+    const dur = await page.evaluate(() => getComputedStyle(document.querySelector('.draw')).animationDuration);
+    check(parseFloat(dur) < 0.01, `animações desativadas com redução de movimento (${dur})`);
+    await ctx.close();
+  }
+
+  await browser.close();
+  server.close();
+  console.log(`\n${passes} verificações aprovadas, ${failures} falhas. Capturas em test-results/`);
+  process.exit(failures ? 1 : 0);
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
