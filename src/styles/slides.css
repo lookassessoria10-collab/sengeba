@@ -1064,3 +1064,32 @@
 .divider .slide-title { font-size:6em; max-width:10em }
 .divider .brief-line { display:block; max-width:54em; font-size:1.25em }
 .s11 .table-note { font-size:1.24em }
+
+/* Indicadores de Instagram */
+.slide-body > .results { inset:6.5em 0 5.6em; padding:0; justify-content:space-between; }
+.results .slide-title, .l-08 .slide-title { font-size:3.35em; }
+.result-note { font-size:1.55em; line-height:1.28; color:var(--body); border-top:1px solid var(--rule); padding-top:.85em; }
+.metrics-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2em 1.5em; }
+.metrics-grid div { display:flex; flex-direction:column-reverse; border-top:1px solid var(--rule); padding:1.25em 0; gap:.65em; }
+.metrics-grid dd { font-size:4.3em; letter-spacing:-.045em; font-weight:700; line-height:1; }
+.metrics-grid div:first-child dd { color:var(--accent); }
+.metrics-grid dt { color:var(--body); font-size:1.45em; }
+.results-table { width:100%; border-collapse:collapse; text-align:right; font-size:1.68em; font-variant-numeric:tabular-nums; }
+.results-table tr > * { padding:.44em .5em; }
+.results-table tr > :first-child { text-align:left; }
+.results-table thead { font-size:.83em; background:var(--marinho); color:var(--creme); }
+.results-table tbody tr + tr { border-top:1px solid var(--rule); }
+.results-table tbody th { font-weight:500; }
+.s24 .results-table td:nth-child(3), .s26 .results-table tbody tr:last-child { font-weight:700; background:#e8ebef; }
+.s26 .results-table tbody tr > * { padding:.83em .5em; }
+.monthly { display:grid; grid-template-columns:repeat(11,1fr); gap:.7em; }
+.monthly div { display:flex; flex-direction:column; justify-content:flex-end; text-align:center; gap:.6em; }
+.monthly span { background:var(--marinho); margin-inline:.6em; }
+.monthly div:nth-child(-n+3) span { background:var(--accent); }
+.monthly strong { font-size:1.45em; }
+.monthly small { font-size:1.2em; font-family:var(--mono); }
+.l-04 .year-note { margin-top:1em; padding-top:.8em; border-top:1px solid var(--rule); font-size:1.35em; }
+.l-08 .counts { margin-top:2.6em; }
+.l-08 .count { padding:1.6em 0; grid-template-columns:6em 17em 1fr; }
+.l-08 .result-note { margin-top:1em; }
+.l-04.split-text .lede { margin-top:1.25em; } .l-04.split-text .body {margin-top:1em; padding-top:1em;}

@@ -4,7 +4,7 @@ import type { Duration, InterestId } from '../content';
 import { go } from '../lib/router';
 
 export function Guide() {
-  const [interest, setInterest] = useState<InterestId>('entregas');
+  const [interest, setInterest] = useState<InterestId>('resultados');
   const duration: Duration = 8;
   const seq = percurso(interest, duration);
   const it = interests.find((i) => i.id === interest)!;

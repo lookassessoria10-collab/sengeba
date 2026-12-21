@@ -1,7 +1,7 @@
 /** Armazenamento apenas no navegador. Nada é enviado. */
 
 const KEYS = {
-  resume: 'senge-ba:v2:retomar',
+  resume: 'senge-ba:v3:retomar',
   priorities: 'senge-ba:prioridades',
 } as const;
 

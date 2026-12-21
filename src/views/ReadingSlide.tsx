@@ -18,7 +18,12 @@ export function ReadingSlide({ slide, headingLevel = 2 }: { slide: Slide; headin
       <div className="reading-blocks">
         {slide.sub && <RichText text={slide.sub} />}
         {slide.data && slide.template !== 11 && slide.template !== 14 && Object.values(slide.data).map(series =>
-          <p key={series[0].label}>{slide.template === 15 ? 'Interações' : 'Seguidores'} | {series.map(d => d.label + '   ' + d.display).join(' / ')}</p>)}
+          <p key={series[0].label}>{[15, 25].includes(slide.template) ? 'Interações' : 'Seguidores'} | {series.map(d => d.label + '   ' + d.display).join(' / ')}</p>)}
+        {slide.table && slide.table.rows.map(([name, ...values]) =>
+          <div key={name} className="rb">
+            <p className="rb-label">{name}</p>
+            {values.map((value, i) => <p className="rb-text" key={i}>{slide.table!.columns[i+1]} · {value}</p>)}
+          </div>)}
         {slide.n === 12 && <a href="#acervo">Ver acervo</a>}
         {slide.n === 21 && <a href="#prioridades">Selecionar prioridades</a>}
         {slide.blocks.map((b) => (

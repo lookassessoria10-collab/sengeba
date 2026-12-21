@@ -4,22 +4,22 @@ export const chapters: Chapter[] = [
   {
     "id": "c01",
     "number": "01",
-    "title": "O que foi feito"
+    "title": "Instagram"
   },
   {
     "id": "c02",
     "number": "02",
-    "title": "Resultados dos canais"
+    "title": "Entregas, site e YouTube"
   },
   {
     "id": "c03",
     "number": "03",
-    "title": "Ações já previstas"
+    "title": "Agenda de 2027"
   },
   {
     "id": "c04",
     "number": "04",
-    "title": "Novas propostas e decisões"
+    "title": "Propostas e decisões"
   }
 ];
 
@@ -74,244 +74,74 @@ export const slides: Slide[] = [
     "template": 1
   },
   {
-    "id": "linha-do-tempo",
-    "title": "Três anos de comunicação",
-    "kicker": "Balanço de 2024 a 2026",
+    "id": "instagram-painel",
+    "template": 23,
+    "kicker": "Instagram",
+    "sub": "Janeiro a novembro de 2026",
+    "title": "O Instagram em 2026",
     "blocks": [
       {
-        "key": "ano24",
+        "key": "views",
         "kind": "item",
-        "label": "2024",
-        "text": "De junho a dezembro, o sindicato publicou 192 conteúdos no Instagram e realizou oito transmissões ao vivo."
+        "label": "Visualizações",
+        "value": "171.097",
+        "text": ""
       },
       {
-        "key": "ano25",
+        "key": "interactions",
         "kind": "item",
-        "label": "2025",
-        "text": "A Look preparou convites, divulgou encontros da categoria e organizou materiais para os eventos."
+        "label": "Interações",
+        "value": "15.860",
+        "text": ""
       },
       {
-        "key": "ano26",
+        "key": "shares",
         "kind": "item",
-        "label": "2026",
-        "text": "A série de depoimentos, o vídeo de aniversário e a atualização do perfil no Google deram visibilidade ao sindicato."
+        "label": "Compartilhamentos",
+        "value": "5.491",
+        "text": ""
+      },
+      {
+        "key": "followers",
+        "kind": "item",
+        "label": "Seguidores em novembro",
+        "value": "5.271",
+        "text": ""
+      },
+      {
+        "key": "new",
+        "kind": "item",
+        "label": "Novos seguidores",
+        "value": "1.200",
+        "text": ""
+      },
+      {
+        "key": "likes",
+        "kind": "item",
+        "label": "Curtidas",
+        "value": "3.982",
+        "text": ""
+      },
+      {
+        "kind": "nota",
+        "key": "nota",
+        "text": "Em fevereiro, o perfil passou de 5 mil seguidores. Foi o mês com mais visualizações (41.149) e mais novos seguidores (250)."
       }
     ],
-    "tone": "claro",
-    "status": [
-      "entregue"
-    ],
-    "layout": "diagrama",
+    "source": "Portal Look, Instagram do SENGE-BA, atualização de 03/12/2026",
     "links": [],
-    "template": 0,
-    "source": "Relatório Anual 2024 e Portal Look",
+    "status": [
+      "dado"
+    ],
+    "layout": "grafico",
+    "tone": "claro",
     "n": 2,
     "chapter": "c01"
   },
   {
-    "id": "s03-rotina-das-publicacoes",
+    "id": "s13-instagram-seguidores",
     "n": 3,
     "chapter": "c01",
-    "kicker": "Produção",
-    "sub": "Junho a dezembro de 2024",
-    "title": "A rotina por trás das publicações",
-    "blocks": [
-      {
-        "key": "pedidos",
-        "kind": "destaque",
-        "value": "114",
-        "label": "pedidos pelo WhatsApp",
-        "text": "A Look recebeu, entre outros pedidos, 51 solicitações de cards, 25 de vídeos e 12 de edição de vídeo."
-      },
-      {
-        "key": "publicacoes",
-        "kind": "destaque",
-        "value": "192",
-        "label": "publicações no Instagram",
-        "text": "O SENGE-BA publicou vídeos do Minuto da Engenharia, homenagens e chamadas para eventos."
-      }
-    ],
-    "source": "Relatório Anual 2024, páginas 4, 13 e 14",
-    "links": [],
-    "status": [
-      "entregue",
-      "dado"
-    ],
-    "layout": "numeros",
-    "tone": "claro",
-    "template": 3
-  },
-  {
-    "id": "s04-comunicacao-nos-encontros",
-    "n": 4,
-    "chapter": "c01",
-    "kicker": "Relacionamento",
-    "sub": "2025",
-    "title": "Encontros com a categoria",
-    "blocks": [
-      {
-        "key": "encontros",
-        "kind": "paragrafo",
-        "status": "entregue",
-        "text": "A Feijoada de Yemanjá reuniu associados. Em outro encontro, pré-candidatos ouviram as pautas da categoria."
-      },
-      {
-        "key": "look",
-        "kind": "paragrafo",
-        "status": "entregue",
-        "text": "A Look preparou os convites, divulgou a programação da FEN e organizou um kit de materiais para os eventos."
-      }
-    ],
-    "source": "Portal Look, ações de 2025",
-    "links": [],
-    "status": [
-      "entregue"
-    ],
-    "layout": "tipografica",
-    "tone": "escuro",
-    "image": {
-      "src": "./ilustracoes/encontros.jpg",
-      "alt": "Ilustração de uma plateia com mãos levantadas diante de um círculo vermelho",
-      "side": "left",
-      "width": 48.75
-    },
-    "template": 4
-  },
-  {
-    "id": "s05-quem-conta-a-historia",
-    "n": 5,
-    "chapter": "c01",
-    "kicker": "Comunicação institucional",
-    "sub": "2026",
-    "title": "A comunicação institucional em 2026",
-    "blocks": [
-      {
-        "key": "associados",
-        "kind": "item",
-        "label": "Associados",
-        "status": "entregue",
-        "text": "Os associados contaram suas experiências em uma série de depoimentos. Em setembro, o vídeo de aniversário recuperou a memória da entidade."
-      },
-      {
-        "key": "google",
-        "kind": "item",
-        "label": "Busca no Google",
-        "status": "entregue",
-        "text": "A Look atualizou o perfil do SENGE-BA para quem procura o sindicato pelo nome."
-      },
-      {
-        "key": "aviso",
-        "kind": "item",
-        "label": "Assembleia",
-        "text": "O site publicou a [convocação da Zeentech](https://sengeba.org.br/assembleia-geral-zeentech/) em 14/11 para a assembleia remota de 19/11."
-      },
-      {
-        "key": "pautas",
-        "kind": "item",
-        "label": "Pautas de fim de ano",
-        "text": "O planejamento incluiu Mais Engenharia, valorização salarial, assessoria jurídica e convênios."
-      }
-    ],
-    "source": "Portal Look, ações e calendário editorial de 2026",
-    "links": [
-      {
-        "label": "Convocação",
-        "href": "https://sengeba.org.br/assembleia-geral-zeentech/"
-      }
-    ],
-    "status": [
-      "entregue"
-    ],
-    "layout": "tipografica",
-    "tone": "claro",
-    "template": 0
-  },
-  {
-    "id": "s06-entrada-do-site",
-    "n": 6,
-    "chapter": "c01",
-    "kicker": "Site",
-    "sub": "[sengeba.org.br](https://sengeba.org.br/)",
-    "title": "Os serviços ganharam espaço na página inicial",
-    "question": "O que mudou na entrada do site?",
-    "blocks": [
-      {
-        "key": "antes",
-        "kind": "item",
-        "label": "Diagnóstico de 2024",
-        "text": "As notícias ocupavam o maior destaque. Era difícil localizar os serviços do sindicato."
-      },
-      {
-        "key": "depois",
-        "kind": "item",
-        "label": "Depois da atualização",
-        "status": "entregue",
-        "text": "A página reúne a Área do Associado, filiação, cursos e [assessoria jurídica](https://sengeba.org.br/juridico/), além da agenda, redes sociais e newsletter."
-      }
-    ],
-    "source": "Planejamento de comunicação e site do SENGE-BA",
-    "links": [
-      {
-        "label": "sengeba.org.br",
-        "href": "https://sengeba.org.br/"
-      },
-      {
-        "label": "seção Jurídico",
-        "href": "https://sengeba.org.br/juridico/"
-      }
-    ],
-    "status": [
-      "entregue"
-    ],
-    "layout": "comparacao",
-    "tone": "claro",
-    "image": {
-      "src": "./ilustracoes/site.jpg",
-      "alt": "Ilustração de uma mão digitando em um notebook diante de um círculo vermelho",
-      "side": "right",
-      "width": 46.875
-    },
-    "template": 6
-  },
-  {
-    "id": "s08-entregue-e-em-pauta",
-    "n": 7,
-    "chapter": "c01",
-    "kicker": "Plano de ações",
-    "sub": "13 de novembro de 2026",
-    "title": "Entregas e ações em andamento",
-    "blocks": [
-      {
-        "key": "concluidas",
-        "kind": "item",
-        "value": "8",
-        "label": "Concluídas",
-        "status": "entregue",
-        "text": "Convites, encontro com pré-candidatos, Feijoada de Yemanjá, divulgação da FEN, kit de eventos, perfil no Google, depoimentos e vídeo de aniversário."
-      },
-      {
-        "key": "andamento",
-        "kind": "item",
-        "value": "2",
-        "label": "Em andamento",
-        "status": "em-andamento",
-        "text": "Grupo de associados e programa de atendimento jurídico."
-      }
-    ],
-    "source": "Portal Look, painel de ações do SENGE-BA",
-    "links": [],
-    "status": [
-      "entregue",
-      "em-andamento"
-    ],
-    "layout": "numeros",
-    "tone": "claro",
-    "template": 8
-  },
-  {
-    "id": "s13-instagram-seguidores",
-    "n": 8,
-    "chapter": "c02",
     "kicker": "Instagram",
     "sub": "Junho de 2024 a novembro de 2026",
     "title": "A base de seguidores cresceu 19,7%",
@@ -320,7 +150,7 @@ export const slides: Slide[] = [
         "key": "saldo",
         "kind": "lede",
         "value": "866",
-        "text": "O perfil ganhou 866 seguidores desde o primeiro mês de acompanhamento."
+        "text": "São 866 seguidores a mais desde junho de 2024, com aumento de 396 em 2026 até novembro."
       }
     ],
     "data": {
@@ -366,91 +196,18 @@ export const slides: Slide[] = [
     "template": 13
   },
   {
-    "id": "s14-julho-e-dezembro",
-    "n": 9,
-    "chapter": "c02",
-    "kicker": "Instagram",
-    "sub": "2025",
-    "title": "Julho liderou em interações. Dezembro teve o maior alcance.",
-    "blocks": [
-      {
-        "key": "julho",
-        "kind": "destaque",
-        "label": "Julho",
-        "value": "4.282",
-        "text": "O perfil registrou 1.786 compartilhamentos no mês. No ano, somou 21.661 interações."
-      },
-      {
-        "key": "dezembro",
-        "kind": "destaque",
-        "label": "Dezembro",
-        "value": "241.625",
-        "text": "Esse foi o maior alcance mensal do ano. A métrica inclui a distribuição por anúncios."
-      }
-    ],
-    "data": {
-      "unidades": [
-        {
-          "label": "Julho",
-          "value": 4282,
-          "display": "interações"
-        },
-        {
-          "label": "Dezembro",
-          "value": 241625,
-          "display": "contas alcançadas"
-        }
-      ]
-    },
-    "source": "Instagram, planilha SENGE de 2025",
-    "links": [],
-    "status": [
-      "dado"
-    ],
-    "layout": "numeros",
-    "tone": "claro",
-    "template": 14
-  },
-  {
-    "id": "s15-interacoes-no-inicio-do-ano",
-    "n": 10,
-    "chapter": "c02",
+    "id": "instagram-comparativo",
+    "template": 24,
     "kicker": "Instagram",
     "sub": "Janeiro a novembro de cada ano",
     "title": "Mais seguidores e menos interações",
-    "question": "Por que as interações se concentraram no início do ano?",
     "blocks": [
       {
-        "key": "seguidores",
-        "kind": "lede",
-        "text": "Em novembro de 2026, o perfil tinha 409 seguidores a mais que um ano antes, alta de 8,4%."
-      },
-      {
-        "key": "queda",
-        "kind": "paragrafo",
-        "text": "As interações caíram 12% no período."
-      },
-      {
-        "key": "trimestre",
-        "kind": "destaque",
-        "value": "85%",
-        "text": "das interações de 2026 até novembro ocorreram no primeiro trimestre. Foram 13.535 de janeiro a março."
+        "kind": "nota",
+        "key": "nota",
+        "text": "O perfil terminou novembro com 409 seguidores a mais que em 2025. No mesmo intervalo de 11 meses, registrou 2.160 interações a menos."
       }
     ],
-    "data": {
-      "interacoes": [
-        {
-          "label": "2025",
-          "value": 18020,
-          "display": "18.020"
-        },
-        {
-          "label": "2026",
-          "value": 15860,
-          "display": "15.860"
-        }
-      ]
-    },
     "source": "Instagram, planilha SENGE de 2025 e Portal Look em 03/12/2026",
     "links": [],
     "status": [
@@ -458,7 +215,342 @@ export const slides: Slide[] = [
     ],
     "layout": "grafico",
     "tone": "claro",
-    "template": 15
+    "table": {
+      "columns": [
+        "Indicador",
+        "2025",
+        "2026",
+        "Variação"
+      ],
+      "rows": [
+        [
+          "Seguidores em novembro",
+          "4.862",
+          "5.271",
+          "+8,4%"
+        ],
+        [
+          "Novos seguidores",
+          "1.039",
+          "1.200",
+          "+15,5%"
+        ],
+        [
+          "Interações",
+          "18.020",
+          "15.860",
+          "−12,0%"
+        ],
+        [
+          "Compartilhamentos",
+          "6.867",
+          "5.491",
+          "−20,0%"
+        ],
+        [
+          "Salvamentos",
+          "81",
+          "150",
+          "+85,2%"
+        ]
+      ]
+    },
+    "n": 4,
+    "chapter": "c01"
+  },
+  {
+    "id": "instagram-meses",
+    "template": 25,
+    "kicker": "Instagram",
+    "sub": "Janeiro a novembro de 2026",
+    "title": "85% das interações ocorreram até março",
+    "blocks": [
+      {
+        "kind": "nota",
+        "key": "nota",
+        "text": "O primeiro trimestre reuniu 13.535 interações. De abril a novembro, foram 2.325. Em janeiro, só os compartilhamentos somaram 2.225."
+      }
+    ],
+    "source": "Portal Look, Instagram do SENGE-BA, atualização de 03/12/2026",
+    "links": [],
+    "status": [
+      "dado"
+    ],
+    "layout": "grafico",
+    "tone": "claro",
+    "data": {
+      "interacoes": [
+        {
+          "label": "Jan",
+          "value": 5071,
+          "display": "5.071"
+        },
+        {
+          "label": "Fev",
+          "value": 4156,
+          "display": "4.156"
+        },
+        {
+          "label": "Mar",
+          "value": 4308,
+          "display": "4.308"
+        },
+        {
+          "label": "Abr",
+          "value": 1061,
+          "display": "1.061"
+        },
+        {
+          "label": "Mai",
+          "value": 407,
+          "display": "407"
+        },
+        {
+          "label": "Jun",
+          "value": 297,
+          "display": "297"
+        },
+        {
+          "label": "Jul",
+          "value": 106,
+          "display": "106"
+        },
+        {
+          "label": "Ago",
+          "value": 133,
+          "display": "133"
+        },
+        {
+          "label": "Set",
+          "value": 162,
+          "display": "162"
+        },
+        {
+          "label": "Out",
+          "value": 116,
+          "display": "116"
+        },
+        {
+          "label": "Nov",
+          "value": 43,
+          "display": "43"
+        }
+      ]
+    },
+    "n": 5,
+    "chapter": "c01"
+  },
+  {
+    "id": "instagram-destaques",
+    "template": 26,
+    "kicker": "Instagram",
+    "sub": "Picos mensais por ano",
+    "title": "Meses de maior alcance e interação",
+    "blocks": [
+      {
+        "kind": "nota",
+        "key": "nota",
+        "text": "Em julho de 2026, o perfil alcançou 38.109 contas e teve 106 interações. Em janeiro, alcançou 3.334 contas e teve 5.071 interações."
+      }
+    ],
+    "source": "Planilhas SENGE e Portal Look. O alcance inclui anúncios e conta cada perfil uma vez por mês.",
+    "links": [],
+    "status": [
+      "dado"
+    ],
+    "layout": "grafico",
+    "tone": "claro",
+    "table": {
+      "columns": [
+        "Período",
+        "Maior alcance mensal",
+        "Mais interações no mês"
+      ],
+      "rows": [
+        [
+          "Jun. a dez. 2024",
+          "188.796 em agosto",
+          "2.205 em outubro"
+        ],
+        [
+          "Jan. a dez. 2025",
+          "241.625 em dezembro",
+          "4.282 em julho"
+        ],
+        [
+          "Jan. a nov. 2026",
+          "38.109 em julho",
+          "5.071 em janeiro"
+        ]
+      ]
+    },
+    "n": 6,
+    "chapter": "c01"
+  },
+  {
+    "id": "s03-rotina-das-publicacoes",
+    "n": 7,
+    "chapter": "c02",
+    "kicker": "Entregas",
+    "sub": "Junho a dezembro de 2024",
+    "title": "Produção de conteúdo em 2024",
+    "blocks": [
+      {
+        "key": "pedidos",
+        "kind": "destaque",
+        "value": "114",
+        "label": "pedidos pelo WhatsApp",
+        "text": "A Look recebeu, entre outros pedidos, 51 solicitações de cards, 25 de vídeos e 12 de edição de vídeo."
+      },
+      {
+        "key": "publicacoes",
+        "kind": "destaque",
+        "value": "192",
+        "label": "publicações no Instagram",
+        "text": "As publicações incluíram o Minuto da Engenharia e chamadas para eventos. O perfil registrou 5.663 interações no período."
+      }
+    ],
+    "source": "Relatório Anual 2024 e planilha SENGE de 2024",
+    "links": [],
+    "status": [
+      "entregue",
+      "dado"
+    ],
+    "layout": "numeros",
+    "tone": "claro",
+    "template": 3
+  },
+  {
+    "id": "s04-comunicacao-nos-encontros",
+    "n": 8,
+    "chapter": "c02",
+    "kicker": "Entregas",
+    "sub": "2025",
+    "title": "Encontros com a categoria",
+    "blocks": [
+      {
+        "key": "encontros",
+        "kind": "paragrafo",
+        "status": "entregue",
+        "text": "A Feijoada de Yemanjá reuniu associados. Em outro encontro, pré-candidatos ouviram as demandas da categoria."
+      },
+      {
+        "key": "look",
+        "kind": "paragrafo",
+        "status": "entregue",
+        "text": "A Look preparou convites, divulgou a FEN e criou um kit para eventos."
+      },
+      {
+        "key": "ano", "kind": "nota", "text": "No Instagram, o ano fechou com 21.661 interações. Julho teve 1.786 compartilhamentos."
+      }
+    ],
+    "source": "Portal Look e planilha SENGE de 2025",
+    "links": [],
+    "status": [
+      "entregue"
+    ],
+    "layout": "tipografica",
+    "tone": "escuro",
+    "image": {
+      "src": "./ilustracoes/encontros.jpg",
+      "alt": "Ilustração de uma plateia com mãos levantadas diante de um círculo vermelho",
+      "side": "left",
+      "width": 48.75
+    },
+    "template": 4
+  },
+  {
+    "id": "s08-entregue-e-em-pauta",
+    "n": 9,
+    "chapter": "c02",
+    "kicker": "Entregas",
+    "sub": "Balanço do plano de 2025 e 2026",
+    "title": "Ações concluídas e em andamento",
+    "blocks": [
+      {
+        "key": "concluidas",
+        "kind": "item",
+        "value": "8",
+        "label": "Concluídas",
+        "status": "entregue",
+        "text": "Cinco ações de 2025 e três de 2026. Neste ano, a Look atualizou o perfil no Google, produziu depoimentos de associados e o vídeo de aniversário."
+      },
+      {
+        "key": "andamento",
+        "kind": "item",
+        "value": "2",
+        "label": "Em andamento",
+        "status": "em-andamento",
+        "text": "Grupo de associados e programa de atendimento jurídico."
+      },
+      {
+        "kind": "nota",
+        "key": "convocacao",
+        "label": "Mobilização",
+        "text": "Em 14/11, o site publicou a [convocação da Zeentech](https://sengeba.org.br/assembleia-geral-zeentech/) para a assembleia de 19/11."
+      }
+    ],
+    "source": "Portal Look, ações em 13/11/2026 e site do SENGE-BA",
+    "links": [
+      {
+        "label": "Convocação",
+        "href": "https://sengeba.org.br/assembleia-geral-zeentech/"
+      }
+    ],
+    "status": [
+      "entregue",
+      "em-andamento"
+    ],
+    "layout": "numeros",
+    "tone": "claro",
+    "template": 8
+  },
+  {
+    "id": "s06-entrada-do-site",
+    "n": 10,
+    "chapter": "c02",
+    "kicker": "Site",
+    "sub": "[sengeba.org.br](https://sengeba.org.br/)",
+    "title": "Os serviços ganharam espaço na página inicial",
+    "question": "O que mudou na entrada do site?",
+    "blocks": [
+      {
+        "key": "antes",
+        "kind": "item",
+        "label": "Diagnóstico de 2024",
+        "text": "As notícias ocupavam o maior destaque. Era difícil localizar os serviços do sindicato."
+      },
+      {
+        "key": "depois",
+        "kind": "item",
+        "label": "Depois da atualização",
+        "status": "entregue",
+        "text": "A página reúne a Área do Associado, filiação, cursos e [assessoria jurídica](https://sengeba.org.br/juridico/), além da agenda, redes sociais e newsletter."
+      }
+    ],
+    "source": "Planejamento de comunicação e site do SENGE-BA",
+    "links": [
+      {
+        "label": "sengeba.org.br",
+        "href": "https://sengeba.org.br/"
+      },
+      {
+        "label": "seção Jurídico",
+        "href": "https://sengeba.org.br/juridico/"
+      }
+    ],
+    "status": [
+      "entregue"
+    ],
+    "layout": "comparacao",
+    "tone": "claro",
+    "image": {
+      "src": "./ilustracoes/site.jpg",
+      "alt": "Ilustração de uma mão digitando em um notebook diante de um círculo vermelho",
+      "side": "right",
+      "width": 46.875
+    },
+    "template": 6
   },
   {
     "id": "s11-canal-808-inscritos",
@@ -490,7 +582,7 @@ export const slides: Slide[] = [
       {
         "key": "saldo",
         "kind": "nota",
-        "text": "Em 2024, o [canal](https://www.youtube.com/@SengeBahia) registrou 3.136 visualizações, 288,3 horas assistidas e 70 novos inscritos. As oito lives tiveram média de 124 visualizações. Em 2026, o saldo até 18/12 foi de 1.152 visualizações, sete inscritos e dois vídeos."
+        "text": "Em 2026, o [canal](https://www.youtube.com/@SengeBahia) somou 1.152 visualizações e sete inscritos até 18/12. O acervo passou de 106 para 108 vídeos."
       }
     ],
     "data": {
@@ -541,16 +633,16 @@ export const slides: Slide[] = [
     "title": "Debates e memória da engenharia",
     "blocks": [
       {
-        "key": "mar25",
+        "key": "lives",
+        "label": "2024",
         "kind": "item",
-        "label": "Março de 2025",
-        "text": "[Desafios e conquistas das mulheres na engenharia](https://www.youtube.com/watch?v=1Ng4oi8f260)"
+        "text": "O canal teve 3.136 visualizações, 288,3 horas assistidas e 70 novos inscritos. As oito lives tiveram média de 124 visualizações."
       },
       {
-        "key": "jun25",
+        "key": "temas",
+        "label": "Mar. e jun. de 2025",
         "kind": "item",
-        "label": "Junho de 2025",
-        "text": "[Instalação de carregadores de veículos em edifícios](https://www.youtube.com/watch?v=dDdmr30u5uI)"
+        "text": "[Mulheres na engenharia](https://www.youtube.com/watch?v=1Ng4oi8f260) e [carregadores de veículos em edifícios](https://www.youtube.com/watch?v=dDdmr30u5uI)."
       },
       {
         "key": "dez25",
@@ -569,7 +661,7 @@ export const slides: Slide[] = [
         "key": "piso",
         "kind": "item",
         "label": "Acervo",
-        "text": "O vídeo sobre [Rubens Paiva e o piso profissional](https://www.youtube.com/watch?v=1a46NgmUb8s) registrou 746 visualizações no relatório de 2024. O total acumulado chegou a 1.020 em dezembro de 2026."
+        "text": "[Rubens Paiva e o piso profissional](https://www.youtube.com/watch?v=1a46NgmUb8s) passou de 746 visualizações no relatório de 2024 para 1.020 em dezembro de 2026."
       }
     ],
     "source": "Relatório 2024 e YouTube, 18/12/2026",
@@ -615,7 +707,7 @@ export const slides: Slide[] = [
         "key": "abertura",
         "kind": "item",
         "label": "",
-        "text": "O SENGE-BA completa 90 anos. Quais iniciativas a diretoria quer priorizar?"
+        "text": "Como manter a participação ao longo do ano? A agenda do trimestre e quatro propostas para os 90 anos do SENGE-BA."
       }
     ],
     "tone": "escuro",
@@ -632,7 +724,7 @@ export const slides: Slide[] = [
     "id": "s19-acoes-do-primeiro-trimestre",
     "n": 14,
     "chapter": "c03",
-    "kicker": "Plano de relacionamento",
+    "kicker": "Ações previstas",
     "sub": "2027",
     "title": "Ações previstas para o primeiro trimestre",
     "blocks": [
@@ -679,7 +771,7 @@ export const slides: Slide[] = [
     "id": "s17-90-anos-em-nove-historias",
     "n": 15,
     "chapter": "c04",
-    "kicker": "Campanha proposta",
+    "kicker": "Proposta 1 de 4",
     "sub": "Setembro de 2027",
     "title": "Nove histórias para os 90 anos do SENGE-BA",
     "question": "Como contar 90 anos em nove histórias?",
@@ -719,7 +811,7 @@ export const slides: Slide[] = [
     "id": "s18-primeiro-episodio",
     "n": 16,
     "chapter": "c04",
-    "kicker": "Proposta",
+    "kicker": "Proposta 1 de 4",
     "sub": "Episódio de abertura",
     "title": "Quando você descobriu que existia um piso profissional?",
     "blocks": [
@@ -754,7 +846,7 @@ export const slides: Slide[] = [
   {
     "id": "comunicacao-assembleias",
     "title": "Antes e depois de cada assembleia",
-    "kicker": "Proposta  /  Mobilização",
+    "kicker": "Proposta 2 de 4",
     "blocks": [
       {
         "key": "antes",
@@ -783,13 +875,14 @@ export const slides: Slide[] = [
     "links": [],
     "template": 0,
     "n": 17,
-    "chapter": "c04"
+    "chapter": "c04",
+    "sub": "Mobilização"
   },
   {
     "id": "s20-primeiro-contrato",
     "n": 18,
     "chapter": "c04",
-    "kicker": "Proposta",
+    "kicker": "Proposta 3 de 4",
     "sub": "Universidades",
     "title": "Meu primeiro contrato de engenharia",
     "blocks": [
@@ -824,7 +917,7 @@ export const slides: Slide[] = [
     "id": "s21-pergunta-do-interior",
     "n": 19,
     "chapter": "c04",
-    "kicker": "Proposta",
+    "kicker": "Proposta 4 de 4",
     "sub": "Quintas da Engenharia",
     "title": "Uma pergunta do interior para a próxima edição",
     "blocks": [
@@ -865,21 +958,21 @@ export const slides: Slide[] = [
     "id": "s16-depois-do-clique",
     "n": 20,
     "chapter": "c04",
-    "kicker": "Proposta",
+    "kicker": "Indicadores",
     "sub": "Acompanhamento em 2027",
     "title": "O que acontece depois do clique?",
     "blocks": [
       {
         "key": "pergunta",
         "kind": "pergunta",
-        "text": "Quantas pessoas procuram atendimento ou se filiam ao sindicato depois de ver uma publicação?"
+        "text": "O Instagram registrou quatro toques em links de janeiro a novembro de 2026. Quantos viraram pedidos de atendimento?"
       },
       {
         "key": "medir",
         "kind": "proposta",
         "label": "Como medir",
         "status": "proposta",
-        "text": "Identificar os links de cada canal e registrar com a secretaria a origem dos pedidos. Comparar cliques, solicitações de atendimento e filiações concluídas."
+        "text": "Usar um link por canal e registrar a origem dos pedidos na secretaria. Comparar, todo mês, cliques, atendimentos e novas filiações."
       }
     ],
     "links": [],
@@ -888,36 +981,37 @@ export const slides: Slide[] = [
     ],
     "layout": "proposta",
     "tone": "vermelho",
-    "template": 16
+    "template": 16,
+    "source": "Portal Look, toques nos links do perfil do Instagram até novembro de 2026"
   },
   {
     "id": "prioridades",
     "title": "Quais propostas devem vir primeiro?",
-    "kicker": "Decisão  /  Escolha até três iniciativas",
+    "kicker": "Decisão",
     "blocks": [
       {
-        "key": "noventa-anos",
+        "key": "0",
         "kind": "item",
-        "label": "Ordem   (     )",
-        "text": "90 anos em nove histórias"
+        "label": "90 anos",
+        "text": "Medir horas assistidas e compartilhamentos de cada história."
       },
       {
-        "key": "assembleias",
+        "key": "1",
         "kind": "item",
-        "label": "Ordem   (     )",
-        "text": "Assembleias com lembrete e resumo"
+        "label": "Assembleias",
+        "text": "Comparar a presença nas reuniões antes e depois dos lembretes."
       },
       {
-        "key": "primeiro-contrato",
+        "key": "2",
         "kind": "item",
-        "label": "Ordem   (     )",
-        "text": "Meu primeiro contrato de engenharia"
+        "label": "Primeiro contrato",
+        "text": "Contar participantes dos encontros e acessos ao guia de contratação."
       },
       {
-        "key": "pergunta-do-interior",
+        "key": "3",
         "kind": "item",
-        "label": "Ordem   (     )",
-        "text": "Uma pergunta do interior"
+        "label": "Pergunta do interior",
+        "text": "Acompanhar quantos municípios participam e quantas perguntas recebem resposta."
       }
     ],
     "tone": "claro",
@@ -928,7 +1022,8 @@ export const slides: Slide[] = [
     "links": [],
     "template": 0,
     "n": 21,
-    "chapter": "c04"
+    "chapter": "c04",
+    "sub": "Escolha até três iniciativas"
   },
   {
     "id": "s22-o-que-a-diretoria-decide",

@@ -85,6 +85,7 @@ const S04: C = ({ slide }) => (
     <Title slide={slide} />
     <p className="lede">{block(slide, 'encontros').text}</p>
     <p className="body">{block(slide, 'look').text}</p>
+    <p className="year-note">{block(slide, 'ano').text}</p>
   </div>
 );
 
@@ -173,6 +174,7 @@ const S08: C = ({ slide }) => (
         );
       })}
     </div>
+    <p className="result-note"><RichText text={block(slide, 'convocacao').text} /></p>
   </div>
 );
 
@@ -435,7 +437,62 @@ const S22: C = ({ slide }) => (
   </div>
 );
 
+const Metrics: C = ({ slide }) => (
+  <div className="results">
+    <Title slide={slide} />
+    <dl className="metrics-grid">
+      {slide.blocks.filter(b => b.kind === 'item').map(b =>
+        <div key={b.key}>
+          <dt>{b.label}</dt>
+          <dd>{b.value}</dd>
+        </div>
+      )}
+    </dl>
+    <p className="result-note">{block(slide, 'nota').text}</p>
+  </div>
+);
+
+const ResultsTable: C = ({ slide }) => {
+  const { columns, rows } = slide.table!;
+  return (
+    <div className="results">
+      <Title slide={slide} />
+      <table className="results-table" aria-label={slide.title}>
+        <thead><tr>{columns.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+        <tbody>{rows.map(([name, ...values]) => (
+          <tr key={name}>
+            <th scope="row">{name}</th>
+            {values.map((v, i) => <td key={i}>{v}</td>)}
+          </tr>
+        ))}</tbody>
+      </table>
+      <p className="result-note">{block(slide, 'nota').text}</p>
+    </div>
+  );
+};
+
+const Monthly: C = ({ slide }) => {
+  const series = slide.data!.interacoes;
+  const max = Math.max(...series.map(d => d.value));
+  return (
+    <div className="results">
+      <Title slide={slide} />
+      <figure className="monthly" aria-label="Interações mensais no Instagram em 2026">
+        {series.map(d => (
+          <div key={d.label}>
+            <strong>{d.display}</strong>
+            <span aria-hidden="true" style={{height: (d.value / max * 15) + 'em'}} />
+            <small>{d.label}</small>
+          </div>
+        ))}
+      </figure>
+      <p className="result-note">{block(slide, 'nota').text}</p>
+    </div>
+  );
+};
+
 export const compositions: Record<number, C> = {
+  23: Metrics, 24: ResultsTable, 25: Monthly, 26: ResultsTable,
   0: ({ slide }) => (
     <div className={slide.layout === 'abertura' ? 'brief divider' : 'brief'}>
       <Title slide={slide} />

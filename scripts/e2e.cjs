@@ -30,9 +30,9 @@ function check(cond, msg) {
 }
 
 const EXPECTED = {
-  'entregas/3': [1,2,3,4,5,6,7],
-  'entregas/8': [1,2,3,4,5,6,7],
-  'resultados/8': [8,9,10,11,12],
+  'entregas/3': [7,8,9,10,11,12],
+  'entregas/8': [7,8,9,10,11,12],
+  'resultados/8': [2,3,4,5,6],
   'projetos-2027/8': [13,14,15,16,17,18,19,20,21,22],
 };
 
@@ -63,10 +63,9 @@ const EXPECTED = {
     const { ctx, page } = await newPage({ width: 1440, height: 900 });
     await page.goto(base);
     await page.waitForSelector('.hero-title');
-    check((await page.locator('.hero-previews .preview').count()) === 3, 'abertura com três prévias');
-    const prevIds = await page.locator('.hero-previews .slide').evaluateAll((els) => els.map((e) => e.dataset.slide));
-    check(prevIds.join(',') === '6,8,15', `prévias geradas pelas lâminas 06, 08 e 15 (${prevIds})`);
-    for (const t of ['Balanço 2024 a 2026', 'Sumário', 'Planejamento 2027', 'Baixar PDF']) {
+    check((await page.locator('.hero-results dd').allTextContents()).join(',') === '171.097,15.860,5.491', 'métricas na abertura');
+    check((await page.locator('.all-results').getAttribute('href')) === '#s/02', 'atalho direto para Instagram');
+    for (const t of ['Entregas, site e YouTube', 'Sumário', 'Planejamento 2027', 'Baixar PDF']) {
       check((await page.locator('.access-list a', { hasText: t }).count()) === 1, `acesso: ${t}`);
     }
     const qs = await page.locator('.question-list a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
@@ -89,21 +88,21 @@ const EXPECTED = {
     check((await page.locator('.trail-steps a').count()) === 5, 'percurso com cinco lâminas');
     await page.keyboard.press('ArrowRight');
     check((await hash(page)) === '#percurso/resultados/8/2', 'seta avança no percurso');
-    check((await page.locator('.slide-frame--screen .slide').getAttribute('data-slide')) === '9', 'etapa 2 = lâmina 09');
+    check((await page.locator('.slide-frame--screen .slide').getAttribute('data-slide')) === '3', 'etapa 2 = lâmina 03');
     check((await page.locator('.trail-count').textContent()).trim() === '2 de 5', 'progresso do percurso 2 de 5');
     await page.screenshot({ path: path.join(OUT, 'percurso-1440.png') });
     await page.goBack();
     check((await hash(page)) === '#percurso/resultados/8/1', 'Voltar do navegador retorna à etapa anterior');
     await page.goForward();
     await page.click('text=Sair do percurso');
-    check((await hash(page)) === '#s/09', 'Sair do percurso leva à mesma lâmina na apresentação integral');
+    check((await hash(page)) === '#s/03', 'Sair do percurso leva à mesma lâmina na apresentação integral');
     for (const k of Object.keys(EXPECTED)) {
       await page.goto(base + '#percurso/' + k + '/1');
       const steps = await page.locator('.trail-steps a').allTextContents();
       check(steps.map(Number).join(',') === EXPECTED[k].join(','), `percurso ${k}: ${steps.join(' ')}`);
     }
     // Fim do percurso
-    await page.goto(base + '#percurso/entregas/3/7');
+    await page.goto(base + '#percurso/entregas/3/6');
     await page.click('button:has-text("Concluir percurso")');
     check((await hash(page)) === '#percurso/entregas/3/fim', 'Concluir percurso mostra o fim');
     check((await page.locator('.trail-end a[href="#s/01"]').count()) === 1, 'fim oferece apresentação integral');
@@ -113,7 +112,7 @@ const EXPECTED = {
     await page.waitForSelector('.slide[data-slide="12"]');
     await page.reload();
     check((await page.locator('.stage .slide').getAttribute('data-slide')) === '12', 'recarga mantém #s/12');
-    check((await page.locator('.deck-chapter-t').textContent()).includes('Resultados dos canais'), 'capítulo no topo');
+    check((await page.locator('.deck-chapter-t').textContent()).includes('Entregas, site e YouTube'), 'capítulo no topo');
     check((await page.locator('.chap-seg').count()) === 4, 'barra segmentada com quatro capítulos');
     const box = await page.locator('.stage-inner').boundingBox();
     check(box && Math.abs(box.width / box.height - 16 / 9) < 0.02, `lâmina em 16:9 (${box && (box.width / box.height).toFixed(3)})`);
@@ -157,16 +156,26 @@ const EXPECTED = {
     check((await hash(page)) === '#inicio', 'Esc sai da apresentação para o início');
     check((await page.locator('.hero-resume').textContent()).includes('12'), 'início oferece retomar na lâmina 12');
 
+    await page.click('.all-results');
+    check((await page.locator('.metrics-grid dd').count()) === 6, 'painel com seis indicadores');
+    await page.goto(base + '#s/04');
+    check((await page.locator('.results-table tbody tr').count()) === 5, 'cinco comparações entre anos');
+    await page.goto(base + '#s/05');
+    check((await page.locator('.monthly strong').count()) === 11, 'gráfico com 11 meses');
+    await page.goto(base + '#s/22');
+    await page.click('.deck-nav a[href="#s/02"]');
+    check((await hash(page)) === '#s/02', 'fim permite rever resultados');
+
     // Lâminas interativas
-    await page.goto(base + '#s/06');
-    await page.waitForSelector('.stage .slide[data-slide="6"]');
-    check(await page.locator('.stage .state--antes').isVisible(), 'lâmina 06 mostra o diagnóstico de 2024');
-    check(await page.locator('.stage .state--depois').isVisible(), 'lâmina 06 mostra a página depois da atualização');
-    check(await page.locator('.stage .slide-img img').evaluate((i) => i.complete && i.naturalWidth > 0), 'lâmina 06 carrega a ilustração');
-    await page.goto(base + '#s/07');
+    await page.goto(base + '#s/10');
+    await page.waitForSelector('.stage .slide[data-slide="10"]');
+    check(await page.locator('.stage .state--antes').isVisible(), 'lâmina 10 mostra o diagnóstico de 2024');
+    check(await page.locator('.stage .state--depois').isVisible(), 'lâmina 10 mostra a página depois da atualização');
+    check(await page.locator('.stage .slide-img img').evaluate((i) => i.complete && i.naturalWidth > 0), 'lâmina 10 carrega a ilustração');
+    await page.goto(base + '#s/09');
     const counts = await page.locator('.stage .count-n').allTextContents();
-    check(counts.join(',') === '8,2', `lâmina 07: ações atuais (${counts})`);
-    check((await page.locator('.stage .count--entregue, .stage .count--em-andamento, .stage .count--prevista').count()) === 2, 'lâmina 07 separa os dois grupos');
+    check(counts.join(',') === '8,2', `lâmina 09: ações atuais (${counts})`);
+    check((await page.locator('.stage .count--entregue, .stage .count--em-andamento, .stage .count--prevista').count()) === 2, 'lâmina 09 separa os dois grupos');
     await page.goto(base + '#s/12');
     const t12 = await page.locator('.stage .slide').innerText();
     check(t12.includes('746') && t12.includes('1.020') && !/%/.test(t12), 'lâmina 12: 746 e 1.020 sem taxa de crescimento');
@@ -186,7 +195,7 @@ const EXPECTED = {
     check((await page.locator('.toc-list li').count()) === 22, 'limpar busca restaura o sumário');
     await page.fill('input[type="search"]', 'ASSEMBLEIA');
     const hitsA = await page.locator('.toc-list a .toc-n').allTextContents();
-    check(hitsA.includes('05'), 'busca sem diferenciar maiúsculas');
+    check(hitsA.includes('09'), 'busca sem diferenciar maiúsculas');
     await page.screenshot({ path: path.join(OUT, 'sumario-1440.png') });
 
     // Acervo
@@ -236,7 +245,7 @@ const EXPECTED = {
     // Rótulos acessíveis
     const unnamed = await page.evaluate(async () => {
       const out = [];
-      for (const h of ['#inicio', '#s/06', '#s/08', '#acervo', '#prioridades', '#guia']) {
+      for (const h of ['#inicio', '#s/10', '#s/08', '#acervo', '#prioridades', '#guia']) {
         location.hash = h;
         await new Promise((r) => setTimeout(r, 150));
         document.querySelectorAll('button, a[href], input').forEach((el) => {
@@ -319,8 +328,8 @@ const EXPECTED = {
   {
     const { ctx, page } = await newPage({ width: 1280, height: 720 }, { reducedMotion: 'reduce' });
     await page.goto(base + '#');
-    await page.waitForSelector('.preview');
-    const dur = await page.evaluate(() => getComputedStyle(document.querySelector('.preview')).transitionDuration);
+    await page.waitForSelector('.all-results');
+    const dur = await page.evaluate(() => getComputedStyle(document.querySelector('.all-results')).transitionDuration);
     check(parseFloat(dur) < 0.01, `transições desativadas com redução de movimento (${dur})`);
     await ctx.close();
   }

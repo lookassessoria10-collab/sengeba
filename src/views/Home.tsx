@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
-import { getSlide, pad } from '../content';
+import { getSlide, pad, publicLinks } from '../content';
 import { resume } from '../lib/storage';
 import type { ResumePoint } from '../lib/storage';
-import { SlideView } from '../slides/SlideView';
-
 export const PDF_HREF = './SENGE-BA-2024-2027.pdf';
 
-const PREVIEWS = [6, 8, 15];
+const highlights = getSlide(2)!.blocks.slice(0, 3);
 
 export function Home() {
   const [res, setRes] = useState<ResumePoint | null>(null);
@@ -39,21 +37,14 @@ export function Home() {
               )}
             </div>
           </div>
-          <div className="hero-previews">
-            {PREVIEWS.map((n, i) => {
-              const s = getSlide(n)!;
-              return (
-                <a key={n} href={`#s/${pad(n)}`} className={`preview preview--${i}`} aria-label={`Abrir lâmina ${pad(n)}: ${s.title}`}>
-                  <div className="preview-frame" {...({ inert: '' } as object)}>
-                    <SlideView slide={s} mode="preview" />
-                  </div>
-                  <span className="preview-cap">
-                    <span className="preview-n">{pad(n)}</span> {s.title}
-                  </span>
-                </a>
-              );
-            })}
-          </div>
+          <aside className="hero-results" aria-label="Resultados do Instagram">
+            <h2><a href={publicLinks.instagram} target="_blank" rel="noreferrer">Instagram do SENGE-BA</a></h2>
+            <p>Janeiro a novembro de 2026</p>
+            <dl>
+              {highlights.map(b => <div key={b.key}><dt>{b.label}</dt><dd>{b.value}</dd></div>)}
+            </dl>
+            <a className="all-results" href="#s/02">Ver métricas do Instagram <span aria-hidden="true">→</span></a>
+          </aside>
         </div>
       </section>
 
@@ -62,8 +53,8 @@ export function Home() {
           Acessos
         </h2>
         <ul className="access-list">
-          <li><a href="#s/02"><span className="access-k">Parte 1</span><span className="access-t">Balanço 2024 a 2026</span></a></li>
-          <li><a href="#s/13"><span className="access-k">Parte 2</span><span className="access-t">Planejamento 2027</span></a></li>
+          <li><a href="#s/07"><span className="access-k">2024 a 2026</span><span className="access-t">Entregas, site e YouTube</span></a></li>
+          <li><a href="#s/13"><span className="access-k">Agenda e propostas</span><span className="access-t">Planejamento 2027</span></a></li>
           <li><a href="#sumario"><span className="access-k">22 lâminas</span><span className="access-t">Sumário</span></a></li>
           <li>
             <a href={PDF_HREF} download="SENGE-BA-2024-2027.pdf" type="application/pdf">
@@ -76,7 +67,7 @@ export function Home() {
 
       <footer className="home-foot">
         <p>SENGE-BA | Sindicato dos Engenheiros da Bahia</p>
-        <p>Look Assessoria de Comunicação | Reunião de 18 de dezembro de 2026</p>
+        <p>Look Assessoria de Comunicação | Dezembro de 2026</p>
         <p>
           <a href="#leitura">Versão em texto</a>
         </p>

@@ -90,6 +90,7 @@ export interface Slide {
   blocks: Block[];
   /** Séries de dados usadas pelos gráficos. */
   data?: Record<string, Datum[]>;
+  table?: { columns: string[]; rows: string[][] };
   /** Fonte breve impressa no rodapé. */
   source?: string;
   links: SlideLink[];

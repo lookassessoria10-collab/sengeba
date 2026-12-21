@@ -1371,10 +1371,6 @@ mark {
   .hero-x {
     display: none;
   }
-  .hero-brands {
-    flex-direction: column;
-    align-items: flex-start;
-  }
   .access-list {
     grid-template-columns: 1fr 1fr;
   }
@@ -1485,3 +1481,17 @@ mark {
 .home .access-list { grid-template-columns:repeat(4,1fr) }
 @media(max-width:800px){.home .access-list{grid-template-columns:repeat(2,1fr)}.home .access-list li:last-child{grid-column:auto}}
 .deck-tools .context-action{color:inherit;font-weight:700;font-size:.88rem}
+
+/* Abertura com acesso direto aos resultados. */
+.hero-results { background:var(--creme); color:var(--tinta); padding:clamp(1.5rem,3vw,3rem); }
+.hero-results h2 { margin:0; font-size:clamp(1.4rem,2.2vw,2.3rem); letter-spacing:-.04em; }
+.hero-results h2 a { text-decoration:none; } .hero-results h2 a:hover {text-decoration:underline;}
+.hero-results p { margin:.4rem 0 1.6rem; color:var(--cinza); }
+.hero-results dl { margin:0 0 1.6rem; }
+.hero-results dl div { display:flex; gap:1rem; align-items:center; justify-content:space-between; border-block-start:1px solid var(--linha); padding:.85rem 0; }
+.hero-results dt { font-weight:500; font-size:clamp(.95rem,1.3vw,1.3rem); }
+.hero-results dd { margin:0; font-weight:700; font-size:clamp(1.75rem,3.6vw,3.75rem); line-height:1.1; letter-spacing:-.045em; }
+.hero-results .all-results { color:var(--vermelho); font-size:1.1rem; font-weight:700; }
+@media(max-width:900px) { .home .hero-grid {grid-template-columns:minmax(0,1fr)} }
+@media(max-width:420px) { .hero-results {padding:1rem} .hero-results dl div {gap:.45rem} .hero-results dt {font-size:.88rem} .hero-results dd{font-size:1.55rem} }
+@media(max-width:760px) { .home .logo--hero {height:min(9vw, 36px)} .home .logo--look {height:min(7.5vw,30px)} .home .hero::after {top:-26vw;right:-32vw} .home .hero {padding-block:2rem} }

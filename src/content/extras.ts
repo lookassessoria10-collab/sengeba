@@ -60,25 +60,24 @@ export const initiatives: Initiative[] = [
 ];
 export const interests: Interest[] = [
   {
-    "id": "entregas",
-    "label": "Entregas",
-    "description": "O que a Look produziu e o que mudou nos canais do sindicato.",
+    "id": "resultados",
+    "label": "Instagram",
+    "description": "Os principais números de 2026 e a comparação com 2024 e 2025.",
     "short": [
-      1,
       2,
       3,
       4,
       5,
-      6,
-      7
+      6
     ],
     "extra": []
   },
   {
-    "id": "resultados",
-    "label": "Resultados",
-    "description": "A evolução do Instagram e do YouTube nos períodos acompanhados.",
+    "id": "entregas",
+    "label": "Entregas, site e YouTube",
+    "description": "As ações da Look, o novo site e os resultados do canal.",
     "short": [
+      7,
       8,
       9,
       10,

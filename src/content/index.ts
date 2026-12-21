@@ -48,6 +48,7 @@ export function slideText(s: Slide): string {
     parts.push(plain(b.label ?? ''), b.value ?? '', plain(b.text));
   }
   if (s.data) for (const series of Object.values(s.data)) for (const d of series) parts.push(d.label, d.display);
+  if (s.table) parts.push(...s.table.columns, ...s.table.rows.flat());
   if (s.source) parts.push(s.source);
   return parts.filter(Boolean).join(' ');
 }

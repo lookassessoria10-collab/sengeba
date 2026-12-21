@@ -275,7 +275,7 @@ export function Presentation(props: Props) {
         <nav className="chapters-bar" aria-label="Capítulos">
           {chapters.map((ch) => {
             const list = slides.filter((s) => s.chapter === ch.id);
-            const first = list[0].n;
+            const first = ch.id === 'c01' ? 2 : list[0].n;
             return (
               <a
                 key={ch.id}
@@ -304,9 +304,13 @@ export function Presentation(props: Props) {
           <button type="button" className="btn" onClick={prev} disabled={!hasPrev}>
             Anterior
           </button>
+          {props.kind === 'full' && n === TOTAL ? (
+            <a className="btn btn--primary" href="#s/02">Ver resultados</a>
+          ) : (
           <button type="button" className="btn btn--primary" onClick={next} disabled={!hasNext}>
             {props.kind === 'percurso' && index === seq.length - 1 ? 'Concluir percurso' : 'Próxima'}
           </button>
+          )}
         </div>
       </footer>
 
