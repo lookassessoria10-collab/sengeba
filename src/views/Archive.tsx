@@ -65,7 +65,7 @@ export function Archive() {
         <a href="#inicio" className="back-link">
           Início
         </a>
-        <p className="kicker">Capítulo 03 | O acervo do YouTube</p>
+        <p className="kicker">Capítulo 02 | O acervo do YouTube</p>
         <h1 className="page-title">Acervo em vídeo</h1>
         <p className="page-lede">
           Seis debates do canal Senge Bahia citados na apresentação. O vídeo só é carregado depois do clique, sem som automático.

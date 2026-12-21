@@ -86,15 +86,16 @@ export function Priorities() {
         <a href="#inicio" className="back-link">
           Início
         </a>
-        <p className="kicker">Capítulo 05 | Propostas para os 90 anos</p>
+        <p className="kicker">Capítulo 04 | Novas propostas</p>
         <h1 className="page-title">Prioridades de 2027</h1>
         <p className="page-lede">
           Destaque até três iniciativas para orientar a conversa, ordene a seleção e copie um resumo com os próximos passos. A
           seleção fica salva apenas neste navegador.
         </p>
         <p className="page-lede page-lede--small">
-          Interação opcional. <a href="#s/17">Ver as propostas na apresentação integral</a>.
+          As <a href="#s/14">ações já previstas</a> ficam fora desta escolha. <a href="#s/15">Ver as propostas na apresentação integral</a>.
         </p>
+        <a className="btn" href="#s/22">Continuar para as decisões</a>
       </header>
 
       <div className="prio">

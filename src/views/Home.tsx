@@ -6,8 +6,7 @@ import { SlideView } from '../slides/SlideView';
 
 export const PDF_HREF = './SENGE-BA-2024-2027.pdf';
 
-const PREVIEWS = [6, 12, 17];
-const QUESTIONS = [6, 11, 15, 17];
+const PREVIEWS = [6, 8, 15];
 
 export function Home() {
   const [res, setRes] = useState<ResumePoint | null>(null);
@@ -28,10 +27,10 @@ export function Home() {
               A voz da engenharia na Bahia
             </h1>
             <p className="hero-period">Junho de 2024 a dezembro de 2026 e propostas para 2027</p>
-            <p className="hero-phrase">Como uma informação publicada pelo sindicato chega a quem precisa de orientação.</p>
+
             <div className="hero-cta">
-              <a className="btn btn--primary btn--xl" href="#guia">
-                O que você quer ver hoje?
+              <a className="btn btn--primary btn--xl" href="#s/01">
+                Iniciar apresentação
               </a>
               {res && res.n > 1 && (
                 <a className="hero-resume" href={res.hash}>
@@ -63,30 +62,9 @@ export function Home() {
           Acessos
         </h2>
         <ul className="access-list">
-          <li>
-            <a href="#s/01">
-              <span className="access-k">22 lâminas</span>
-              <span className="access-t">Apresentação completa</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sumario">
-              <span className="access-k">Busca</span>
-              <span className="access-t">Sumário</span>
-            </a>
-          </li>
-          <li>
-            <a href="#acervo">
-              <span className="access-k">6 vídeos</span>
-              <span className="access-t">Acervo em vídeo</span>
-            </a>
-          </li>
-          <li>
-            <a href="#prioridades">
-              <span className="access-k">Até 3 iniciativas</span>
-              <span className="access-t">Prioridades de 2027</span>
-            </a>
-          </li>
+          <li><a href="#s/02"><span className="access-k">Parte 1</span><span className="access-t">Balanço 2024 a 2026</span></a></li>
+          <li><a href="#s/13"><span className="access-k">Parte 2</span><span className="access-t">Planejamento 2027</span></a></li>
+          <li><a href="#sumario"><span className="access-k">22 lâminas</span><span className="access-t">Sumário</span></a></li>
           <li>
             <a href={PDF_HREF} download="SENGE-BA-2024-2027.pdf" type="application/pdf">
               <span className="access-k">PDF 16:9</span>
@@ -94,26 +72,6 @@ export function Home() {
             </a>
           </li>
         </ul>
-      </section>
-
-      <section className="home-questions" aria-labelledby="q-t">
-        <h2 id="q-t" className="section-title">
-          Perguntas para começar
-        </h2>
-        <ol className="question-list">
-          {QUESTIONS.map((n) => {
-            const s = getSlide(n)!;
-            return (
-              <li key={n}>
-                <a href={`#s/${pad(n)}`}>
-                  <span className="q-n">{pad(n)}</span>
-                  <span className="q-t">{s.question}</span>
-                  <span className="q-arrow" aria-hidden="true" />
-                </a>
-              </li>
-            );
-          })}
-        </ol>
       </section>
 
       <footer className="home-foot">

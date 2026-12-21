@@ -1481,3 +1481,7 @@ mark {
     top: -22vw;
   }
 }
+
+.home .access-list { grid-template-columns:repeat(4,1fr) }
+@media(max-width:800px){.home .access-list{grid-template-columns:repeat(2,1fr)}.home .access-list li:last-child{grid-column:auto}}
+.deck-tools .context-action{color:inherit;font-weight:700;font-size:.88rem}

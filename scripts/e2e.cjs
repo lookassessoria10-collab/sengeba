@@ -30,10 +30,10 @@ function check(cond, msg) {
 }
 
 const EXPECTED = {
-  'entregas/3': [1, 3, 6, 8, 22],
-  'entregas/8': [1, 3, 4, 5, 6, 7, 8, 9, 12, 22],
-  'resultados/8': [1, 9, 10, 11, 12, 13, 14, 15, 16, 22],
-  'projetos-2027/8': [1, 7, 12, 16, 17, 18, 19, 20, 21, 22],
+  'entregas/3': [1,2,3,4,5,6,7],
+  'entregas/8': [1,2,3,4,5,6,7],
+  'resultados/8': [8,9,10,11,12],
+  'projetos-2027/8': [13,14,15,16,17,18,19,20,21,22],
 };
 
 (async () => {
@@ -65,30 +65,32 @@ const EXPECTED = {
     await page.waitForSelector('.hero-title');
     check((await page.locator('.hero-previews .preview').count()) === 3, 'abertura com três prévias');
     const prevIds = await page.locator('.hero-previews .slide').evaluateAll((els) => els.map((e) => e.dataset.slide));
-    check(prevIds.join(',') === '6,12,17', `prévias geradas pelas lâminas 06, 12 e 17 (${prevIds})`);
-    for (const t of ['Apresentação completa', 'Sumário', 'Acervo em vídeo', 'Prioridades de 2027', 'Baixar PDF']) {
+    check(prevIds.join(',') === '6,8,15', `prévias geradas pelas lâminas 06, 08 e 15 (${prevIds})`);
+    for (const t of ['Balanço 2024 a 2026', 'Sumário', 'Planejamento 2027', 'Baixar PDF']) {
       check((await page.locator('.access-list a', { hasText: t }).count()) === 1, `acesso: ${t}`);
     }
     const qs = await page.locator('.question-list a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
-    check(qs.join(',') === '#s/06,#s/11,#s/15,#s/17', `atalhos em pergunta: ${qs}`);
+    check(qs.length === 0, `atalhos em pergunta: ${qs}`);
     check(await noHScroll(page), 'sem rolagem horizontal');
     await page.screenshot({ path: path.join(OUT, 'inicio-1440.png') });
 
     // Guia e percurso
-    await page.click('text=O que você quer ver hoje?');
-    check((await hash(page)) === '#guia', 'ação principal abre #guia');
+    await page.click('text=Iniciar apresentação');
+    check(await hash(page) === '#s/01', 'abertura direta');
+    await page.goto(base + '#sumario');
+    await page.click('text=Escolher percurso');
+    check((await hash(page)) === '#guia', 'sumário abre #guia');
     await page.check('input[value="resultados"]');
-    await page.check('input[name="duration"][value="8"]');
     const seqTxt = await page.locator('.guide-seq li .toc-n').allTextContents();
-    check(seqTxt.map(Number).join(',') === EXPECTED['resultados/8'].join(','), `guia mostra a sequência de Resultados 8 min: ${seqTxt}`);
+    check(seqTxt.map(Number).join(',') === EXPECTED['resultados/8'].join(','), `guia mostra a sequência de Resultados: ${seqTxt}`);
     await page.screenshot({ path: path.join(OUT, 'guia-1440.png') });
     await page.click('button:has-text("Começar o percurso")');
     check((await hash(page)) === '#percurso/resultados/8/1', 'percurso começa na etapa 1');
-    check((await page.locator('.trail-steps a').count()) === 10, 'percurso com dez lâminas');
+    check((await page.locator('.trail-steps a').count()) === 5, 'percurso com cinco lâminas');
     await page.keyboard.press('ArrowRight');
     check((await hash(page)) === '#percurso/resultados/8/2', 'seta avança no percurso');
     check((await page.locator('.slide-frame--screen .slide').getAttribute('data-slide')) === '9', 'etapa 2 = lâmina 09');
-    check((await page.locator('.trail-count').textContent()).trim() === '2 de 10', 'progresso do percurso 2 de 10');
+    check((await page.locator('.trail-count').textContent()).trim() === '2 de 5', 'progresso do percurso 2 de 5');
     await page.screenshot({ path: path.join(OUT, 'percurso-1440.png') });
     await page.goBack();
     check((await hash(page)) === '#percurso/resultados/8/1', 'Voltar do navegador retorna à etapa anterior');
@@ -101,7 +103,7 @@ const EXPECTED = {
       check(steps.map(Number).join(',') === EXPECTED[k].join(','), `percurso ${k}: ${steps.join(' ')}`);
     }
     // Fim do percurso
-    await page.goto(base + '#percurso/entregas/3/5');
+    await page.goto(base + '#percurso/entregas/3/7');
     await page.click('button:has-text("Concluir percurso")');
     check((await hash(page)) === '#percurso/entregas/3/fim', 'Concluir percurso mostra o fim');
     check((await page.locator('.trail-end a[href="#s/01"]').count()) === 1, 'fim oferece apresentação integral');
@@ -111,8 +113,8 @@ const EXPECTED = {
     await page.waitForSelector('.slide[data-slide="12"]');
     await page.reload();
     check((await page.locator('.stage .slide').getAttribute('data-slide')) === '12', 'recarga mantém #s/12');
-    check((await page.locator('.deck-chapter-t').textContent()).includes('O acervo do YouTube'), 'capítulo no topo');
-    check((await page.locator('.chap-seg').count()) === 5, 'barra segmentada com cinco capítulos');
+    check((await page.locator('.deck-chapter-t').textContent()).includes('Resultados dos canais'), 'capítulo no topo');
+    check((await page.locator('.chap-seg').count()) === 4, 'barra segmentada com quatro capítulos');
     const box = await page.locator('.stage-inner').boundingBox();
     check(box && Math.abs(box.width / box.height - 16 / 9) < 0.02, `lâmina em 16:9 (${box && (box.width / box.height).toFixed(3)})`);
     check(box && box.y >= 0 && box.y + box.height <= 900, 'lâmina inteira visível');
@@ -161,10 +163,10 @@ const EXPECTED = {
     check(await page.locator('.stage .state--antes').isVisible(), 'lâmina 06 mostra o diagnóstico de 2024');
     check(await page.locator('.stage .state--depois').isVisible(), 'lâmina 06 mostra a página depois da atualização');
     check(await page.locator('.stage .slide-img img').evaluate((i) => i.complete && i.naturalWidth > 0), 'lâmina 06 carrega a ilustração');
-    await page.goto(base + '#s/08');
+    await page.goto(base + '#s/07');
     const counts = await page.locator('.stage .count-n').allTextContents();
-    check(counts.join(',') === '8,2,4', `lâmina 08: 8 concluídas, 2 em andamento, 4 previstas (${counts})`);
-    check((await page.locator('.stage .count--entregue, .stage .count--em-andamento, .stage .count--prevista').count()) === 3, 'lâmina 08 separa os três grupos');
+    check(counts.join(',') === '8,2', `lâmina 07: ações atuais (${counts})`);
+    check((await page.locator('.stage .count--entregue, .stage .count--em-andamento, .stage .count--prevista').count()) === 2, 'lâmina 07 separa os dois grupos');
     await page.goto(base + '#s/12');
     const t12 = await page.locator('.stage .slide').innerText();
     check(t12.includes('746') && t12.includes('1.020') && !/%/.test(t12), 'lâmina 12: 746 e 1.020 sem taxa de crescimento');
@@ -174,7 +176,7 @@ const EXPECTED = {
     check((await page.locator('.toc-list li').count()) === 22, 'sumário lista 22 lâminas');
     await page.fill('input[type="search"]', 'politecnica');
     const hits = await page.locator('.toc-list a .toc-n').allTextContents();
-    check(hits.includes('10'), `busca ignora acentos (politecnica → ${hits})`);
+    check(hits.includes('12'), `busca ignora acentos (politecnica → ${hits})`);
     check((await page.locator('.toc-snippet mark').count()) > 0, 'trecho com destaque');
     await page.reload();
     check((await page.inputValue('input[type="search"]')) === 'politecnica', 'busca mantida na recarga');
@@ -184,7 +186,7 @@ const EXPECTED = {
     check((await page.locator('.toc-list li').count()) === 22, 'limpar busca restaura o sumário');
     await page.fill('input[type="search"]', 'ASSEMBLEIA');
     const hitsA = await page.locator('.toc-list a .toc-n').allTextContents();
-    check(hitsA.includes('07'), 'busca sem diferenciar maiúsculas');
+    check(hitsA.includes('05'), 'busca sem diferenciar maiúsculas');
     await page.screenshot({ path: path.join(OUT, 'sumario-1440.png') });
 
     // Acervo
@@ -205,9 +207,9 @@ const EXPECTED = {
     await page.goto(base + '#prioridades');
     const opts = page.locator('.prio-opt input');
     await opts.nth(0).check();
-    await opts.nth(7).check();
-    await opts.nth(8).check();
-    check(await opts.nth(2).isDisabled(), 'no máximo três iniciativas');
+    await opts.nth(2).check();
+    await opts.nth(3).check();
+    check(await opts.nth(1).isDisabled(), 'no máximo três iniciativas');
     await page.locator('.prio-order button[aria-label^="Subir"]').nth(2).click();
     const order = await page.locator('.prio-order-t').allTextContents();
     check(order[1] === 'Uma pergunta do interior', `ordenar a seleção (${order.join(' | ')})`);

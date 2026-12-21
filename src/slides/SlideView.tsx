@@ -9,9 +9,9 @@ import type { SlideMode } from './parts';
  * de modo que a mesma composição serve ao palco, às prévias e ao PDF.
  */
 export function SlideView({ slide, mode = 'screen', label }: { slide: Slide; mode?: SlideMode; label?: string }) {
-  const Comp = compositions[slide.n];
+  const Comp = compositions[slide.template];
   const img = slide.image;
-  const cls = ['slide', `tone-${slide.tone}`, `s${String(slide.n).padStart(2, '0')}`];
+  const cls = ['slide', `tone-${slide.tone}`, `s${String(slide.template).padStart(2, '0')}`];
   if (img) cls.push('has-img', `img-${img.side}`);
   const style = img ? ({ '--img-w': `${img.width}%` } as CSSProperties) : undefined;
   return (

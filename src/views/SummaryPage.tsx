@@ -15,7 +15,8 @@ export function SummaryPage({ initial }: { initial: string }) {
           Início
         </a>
         <h1 className="page-title">Sumário</h1>
-        <p className="page-lede">Cinco capítulos e 22 lâminas. Escolha uma lâmina ou busque um termo.</p>
+        <p className="page-lede">Duas partes, quatro capítulos e 22 lâminas. Escolha uma lâmina ou busque um termo.</p>
+        <p><a href="#guia">Escolher percurso</a> · <a href="#acervo">Acervo em vídeo</a> · <a href="#prioridades">Prioridades de 2027</a></p>
       </header>
       <main id="conteudo" tabIndex={-1}>
         <SummaryList query={q} onQuery={onQuery} />

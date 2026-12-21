@@ -1,6 +1,6 @@
 /** Tipos da fonte única de conteúdo. Site, busca, percursos, leitura e PDF consomem estes dados. */
 
-export type ChapterId = 'c01' | 'c02' | 'c03' | 'c04' | 'c05';
+export type ChapterId = 'c01' | 'c02' | 'c03' | 'c04';
 
 export interface Chapter {
   id: ChapterId;
@@ -74,6 +74,8 @@ export interface Datum {
 }
 
 export interface Slide {
+  /** Composição visual, independente da posição no roteiro. */
+  template: number;
   /** Identificador estável. Não mude depois de publicado. */
   id: string;
   n: number;

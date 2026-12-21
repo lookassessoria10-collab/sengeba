@@ -117,7 +117,7 @@ const S06: C = ({ slide }) => {
       </section>
       <section className="state state--depois">
         <Label>{depois.label}</Label>
-        <p className="body body--strong">{depois.text}</p>
+        <p className="body body--strong"><RichText text={depois.text} /></p>
       </section>
     </div>
   );
@@ -162,7 +162,7 @@ const S08: C = ({ slide }) => (
   <div className="l-08">
     <Title slide={slide} />
     <div className="counts">
-      {['concluidas', 'andamento', 'previstas'].map((k, idx) => {
+      {['concluidas', 'andamento'].map((k, idx) => {
         const b = block(slide, k);
         return (
           <div key={k} className={`count count--${b.status}`}>
@@ -247,7 +247,7 @@ const S11: C = ({ slide }) => {
           })}
         </tbody>
       </table>
-      <p className="table-note">{block(slide, 'saldo').text}</p>
+      <p className="table-note"><RichText text={block(slide, 'saldo').text} /></p>
     </div>
   );
 };
@@ -282,7 +282,7 @@ const S12: C = ({ slide }) => {
 const S13: C = ({ slide }) => (
   <div className="l-13">
     <Title slide={slide} />
-    <p className="lede">{block(slide, 'saldo').text}</p>
+    <p className="lede"><RichText text={block(slide, 'saldo').text} /></p>
     <FollowerSteps data={slide.data!.seguidores} />
   </div>
 );
@@ -436,6 +436,17 @@ const S22: C = ({ slide }) => (
 );
 
 export const compositions: Record<number, C> = {
+  0: ({ slide }) => (
+    <div className={slide.layout === 'abertura' ? 'brief divider' : 'brief'}>
+      <Title slide={slide} />
+      {slide.blocks.map(b => (
+        <div className="brief-line" key={b.key}>
+          {b.label && <strong><RichText text={b.label} /></strong>}
+          <p><RichText text={b.text} /></p>
+        </div>
+      ))}
+    </div>
+  ),
   1: S01, 2: S02, 3: S03, 4: S04, 5: S05, 6: S06, 7: S07, 8: S08, 9: S09, 10: S10, 11: S11,
   12: S12, 13: S13, 14: S14, 15: S15, 16: S16, 17: S17, 18: S18, 19: S19, 20: S20, 21: S21, 22: S22,
 };

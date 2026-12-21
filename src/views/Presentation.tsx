@@ -168,10 +168,12 @@ export function Presentation(props: Props) {
           Início
         </a>
         <p className="deck-chapter">
-          <span className="deck-chapter-n">Capítulo {chapter.number}</span>
+          <span className="deck-chapter-n">{n <= 12 ? 'Balanço' : 'Planejamento 2027'} / {chapter.number}</span>
           <span className="deck-chapter-t">{chapter.title}</span>
         </p>
         <div className="deck-tools">
+          {(n === 11 || n === 12) && <a className="context-action" href="#acervo">Acervo</a>}
+          {n === 21 && <a className="context-action" href="#prioridades">Escolher</a>}
           <button type="button" className="tool" onClick={openToc} aria-keyshortcuts="S" title="Sumário (S)">
             Sumário
           </button>
@@ -197,7 +199,7 @@ export function Presentation(props: Props) {
       {props.kind === 'percurso' && interest && (
         <nav className="trail" aria-label="Percurso guiado">
           <p className="trail-name">
-            Percurso <strong>{interest.label}</strong> | {props.duration} minutos
+            Percurso <strong>{interest.label}</strong> | {seq.length} lâminas
           </p>
           <ol className="trail-steps">
             {seq.map((sn, i) => (
@@ -239,8 +241,8 @@ export function Presentation(props: Props) {
               <p className="kicker">Fim do percurso</p>
               <h2 id="trail-end-t">Você viu {seq.length} lâminas sobre {interest.label.toLowerCase()}.</h2>
               <div className="trail-end-actions">
-                <a className="btn btn--primary" href="#prioridades">
-                  Prioridades de 2027
+                <a className="btn btn--primary" href="#sumario">
+                  Sumário
                 </a>
                 <a className="btn" href="#s/01">
                   Apresentação integral
