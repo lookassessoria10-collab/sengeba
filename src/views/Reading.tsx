@@ -16,17 +16,21 @@ export function Reading({ n }: { n?: number }) {
           Início
         </a>
         <h1 className="page-title">Leitura vertical</h1>
-        <p className="page-lede">As 22 lâminas em texto corrido, na ordem da apresentação.</p>
+        <p className="page-lede">Os quatro capítulos da apresentação em texto corrido.</p>
       </header>
+      <div className="reading-item">
+        <ReadingSlide slide={slides[0]} />
+        <a className="reading-open" href="#s/01">Ver a capa</a>
+      </div>
       {chapters.map((ch) => (
         <section key={ch.id} className="reading-chapter" aria-labelledby={`rc-${ch.id}`}>
-          <h2 id={`rc-${ch.id}`} className="reading-chapter-title">
+          <h2 id={`rc-${ch.id}`} className="sr-only">
             <span>Capítulo {ch.number}</span> {ch.title}
           </h2>
           {slides
-            .filter((s) => s.chapter === ch.id)
+            .filter((s) => s.chapter === ch.id && s.layout !== 'capa')
             .map((s) => (
-              <div key={s.n} className="reading-item">
+              <div key={s.n} className={s.layout === 'abertura' ? 'reading-item reading-opener' : 'reading-item'}>
                 <ReadingSlide slide={s} headingLevel={3} />
                 <a className="reading-open" href={`#s/${pad(s.n)}`}>
                   Ver a lâmina {pad(s.n)}

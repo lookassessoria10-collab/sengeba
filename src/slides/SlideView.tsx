@@ -26,7 +26,7 @@ export function SlideView({ slide, mode = 'screen', label }: { slide: Slide; mod
         >
           {img && (
             <figure className="slide-img">
-              <img src={img.src} alt={img.alt} loading={mode === 'print' ? 'eager' : 'lazy'} decoding="async" />
+              <img src={img.src} alt={img.alt} loading={mode === 'preview' ? 'lazy' : 'eager'} decoding="async" />
             </figure>
           )}
           <div className="slide-panel">

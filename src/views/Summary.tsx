@@ -1,5 +1,5 @@
 import { useId, useMemo } from 'react';
-import { chapters, pad } from '../content';
+import { TOTAL, chapters, pad } from '../content';
 import { search } from '../lib/search';
 import type { SearchHit } from '../lib/search';
 
@@ -38,7 +38,7 @@ export function SummaryList({
     <div className="toc">
       <div className="toc-search" role="search">
         <label htmlFor={id} className="toc-search-label">
-          Buscar nas 22 lâminas
+          Buscar nas {TOTAL} lâminas
         </label>
         <div className="toc-search-row">
           <input
@@ -46,7 +46,7 @@ export function SummaryList({
             type="search"
             value={query}
             autoFocus={autoFocus}
-            placeholder="Ex.: piso, Politécnica, assembleia"
+            placeholder="Instagram, assembleia, piso profissional"
             onChange={(e) => onQuery(e.target.value)}
             autoComplete="off"
             spellCheck={false}
@@ -71,17 +71,17 @@ export function SummaryList({
         </div>
       ) : (
         <div className="toc-chapters">
-          {chapters.map((ch) => {
-            const list = hits.filter((h) => h.slide.chapter === ch.id);
+          {[{id:'intro', number:'', title:'Capa'}, ...chapters].map((ch) => {
+            const list = hits.filter(({ slide }) => slide.layout === 'capa' ? ch.id === 'intro' : slide.chapter === ch.id);
             if (list.length === 0) return null;
             return (
               <section key={ch.id} className="toc-chapter" aria-labelledby={`${id}-${ch.id}`}>
-                <h3 id={`${id}-${ch.id}`} className="toc-chapter-title">
+                <h3 id={`${id}-${ch.id}`} className={!active ? 'sr-only' : 'toc-chapter-title'}>
                   <span className="toc-chapter-n">{ch.number}</span> {ch.title}
                 </h3>
                 <ol className="toc-list">
                   {list.map((h) => (
-                    <li key={h.slide.n}>
+                    <li key={h.slide.n} className={h.slide.layout === 'abertura' ? 'toc-opener' : undefined}>
                       <a
                         href={`#s/${pad(h.slide.n)}`}
                         aria-current={current === h.slide.n ? 'page' : undefined}

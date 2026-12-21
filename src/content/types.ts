@@ -119,7 +119,7 @@ export interface Initiative {
   nextStep: string;
 }
 
-export type InterestId = 'entregas' | 'resultados' | 'projetos-2027';
+export type InterestId = 'redes' | 'entregas' | 'resultados' | 'projetos-2027';
 export type Duration = 3 | 8;
 
 export interface Interest {

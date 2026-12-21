@@ -9,23 +9,25 @@ export function ReadingSlide({ slide, headingLevel = 2 }: { slide: Slide; headin
   return (
     <article className="reading-slide" id={`l${pad(slide.n)}`} aria-labelledby={`rt-${slide.n}`}>
       <p className="reading-meta">
-        Lâmina {pad(slide.n)} | Capítulo {ch.number}
-        {slide.kicker ? ` | ${slide.kicker}` : ''}
+        Lâmina {pad(slide.n)}{slide.layout !== 'capa' && ` | Capítulo ${ch.number}`}
+        {slide.layout !== 'abertura' && slide.kicker ? ` | ${slide.kicker}` : ''}
       </p>
       <H id={`rt-${slide.n}`} className="reading-title">
         {slide.title}
       </H>
       <div className="reading-blocks">
         {slide.sub && <RichText text={slide.sub} />}
-        {slide.data && slide.template !== 11 && slide.template !== 14 && Object.values(slide.data).map(series =>
-          <p key={series[0].label}>{[15, 25].includes(slide.template) ? 'Interações' : 'Seguidores'} | {series.map(d => d.label + '   ' + d.display).join(' / ')}</p>)}
+        {slide.data && slide.template !== 11 && Object.values(slide.data).map(series =>
+          <dl key={series[0].label} className="reading-series">
+            {series.map(d => <div key={d.label}><dt>{d.label}</dt><dd>{d.display}</dd></div>)}
+          </dl>)}
         {slide.table && slide.table.rows.map(([name, ...values]) =>
           <div key={name} className="rb">
             <p className="rb-label">{name}</p>
             {values.map((value, i) => <p className="rb-text" key={i}>{slide.table!.columns[i+1]} · {value}</p>)}
           </div>)}
-        {slide.n === 12 && <a href="#acervo">Ver acervo</a>}
-        {slide.n === 21 && <a href="#prioridades">Selecionar prioridades</a>}
+        {slide.id === 's12-video-de-2024' && <a href="#acervo">Ver acervo</a>}
+        {slide.id === 'prioridades' && <a href="#prioridades">Selecionar prioridades</a>}
         {slide.blocks.map((b) => (
           <div key={b.key} className={`rb rb--${b.kind}`}>
             
@@ -35,8 +37,7 @@ export function ReadingSlide({ slide, headingLevel = 2 }: { slide: Slide; headin
               </p>
             )}
             <p className="rb-text">
-              {b.value && !b.text.includes(b.value.replace('+','')) && <><strong><RichText text={b.value} /></strong>{' '}</>}
-              {b.value && slide.template === 14 && (b.key === 'julho' ? 'interações. ' : 'contas alcançadas. ')}
+              {b.value && !b.text.includes(b.value.replace('+','')) && <><strong><RichText text={b.value} /></strong>{b.text && ' · '}</>}
               <RichText text={b.text} />
             </p>
           </div>

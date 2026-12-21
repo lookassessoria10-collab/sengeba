@@ -1,6 +1,6 @@
 import { createContext, Fragment, useContext } from 'react';
 import type { ReactNode } from 'react';
-import { pad, statusLabel, TOTAL } from '../content';
+import { getChapter, pad, statusLabel, TOTAL } from '../content';
 import type { Block, Slide, Status } from '../content';
 
 export type SlideMode = 'screen' | 'print' | 'preview';
@@ -43,7 +43,8 @@ export function Head({ slide }: { slide: Slide }) {
       <span className="sh-n">
         {pad(slide.n)} / {TOTAL}
       </span>
-      <span className="sh-k">{slide.kicker}</span>
+      <span className="sh-k">{slide.layout === 'abertura' ? 'SENGE-BA' : slide.kicker}</span>
+      {slide.layout === 'abertura' && <span className="sh-s">{slide.kicker}</span>}
       {slide.sub && (
         <>
           <span className="sh-sep" aria-hidden="true">
@@ -59,18 +60,27 @@ export function Head({ slide }: { slide: Slide }) {
 }
 
 export function Title({ slide, className = '' }: { slide: Slide; className?: string }) {
-  return <h2 className={`slide-title ${className}`}>{slide.title}</h2>;
+  const Heading = useMode() === 'print' && slide.layout !== 'abertura' ? 'h3' : 'h2';
+  return <Heading className={`slide-title ${className}`}>{slide.title}</Heading>;
 }
 
 /** Rodapé com a fonte breve dos dados. */
 export function Foot({ slide }: { slide: Slide }) {
-  if (!slide.source) return null;
+  if (slide.layout === 'capa') return null;
+  if (slide.layout === 'abertura') {
+    return <footer className="slide-foot chapter-foot">
+      <span>{slide.chapter === 'c04' ? 'Propostas para 2027' : 'Balanço de 2024 a 2026'}</span>
+      <span className="chapter-ticks" aria-hidden="true">
+        {[1, 2, 3, 4].map(n => <i key={n} className={Number(getChapter(slide.chapter).number) === n ? 'active' : ''} />)}
+      </span>
+    </footer>;
+  }
   return (
     <footer className="slide-foot">
-      <span className="sf-brand">SENGE-BA</span>
-      <span className="sf-rule" aria-hidden="true" />
+      <span className="sf-brand">{getChapter(slide.chapter).title}</span>
+      {slide.source && <span className="sf-rule" aria-hidden="true" />}
       <span className="sf-source">
-        <span className="sr-only">Fonte: </span>
+        {slide.source && <span className="sr-only">Fonte: </span>}
         {slide.source}
       </span>
     </footer>

@@ -34,7 +34,7 @@ const OUT = path.join(ROOT, 'public', 'SENGE-BA-2024-2027.pdf');
     await page.waitForFunction(() => window.__PRINT_READY__ === true, null, { timeout: 30000 });
     await page.emulateMedia({ media: 'print', reducedMotion: 'reduce' });
     const count = await page.locator('.print-page').count();
-    if (count !== 22) throw new Error(`Esperadas 22 lâminas na rota de impressão, encontradas ${count}.`);
+    if (count !== 26) throw new Error(`Esperadas 26 lâminas na rota de impressão, encontradas ${count}.`);
     if (errors.length) throw new Error('Erros na página: ' + errors.join('; '));
     await page.pdf({
       path: OUT,
@@ -45,7 +45,7 @@ const OUT = path.join(ROOT, 'public', 'SENGE-BA-2024-2027.pdf');
       displayHeaderFooter: false,
       preferCSSPageSize: true,
       tagged: true,
-      outline: false,
+      outline: true,
     });
     // Copia para dist/ para que o build atual já sirva o arquivo novo.
     fs.copyFileSync(OUT, path.join(DIST, path.basename(OUT)));

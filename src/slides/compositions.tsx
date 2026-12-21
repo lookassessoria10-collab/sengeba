@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Slide } from '../content';
+import { getChapter } from '../content';
 import { block, Label, RichText, Title } from './parts';
 import { FollowerSteps, InteractionBars } from './charts';
 
@@ -382,9 +383,9 @@ function MonthRows({ slide, keys }: { slide: Slide; keys: string[] }) {
         return (
           <li key={k}>
             <p className="months-m">{b.label}</p>
-            <h3 className="months-t">
+            <p className="months-t">
               <RichText text={b.value!} />
-            </h3>
+            </p>
             <p className="months-d">{b.text}</p>
           </li>
         );
@@ -417,10 +418,10 @@ const S21: C = ({ slide }) => (
         const b = block(slide, k);
         return (
           <li key={k}>
-            <h3>
+            <p className="trio-heading">
               <span className="trio-n">{String(i + 1).padStart(2, '0')}</span>
               {b.label}
-            </h3>
+            </p>
             <p>{b.text}</p>
           </li>
         );
@@ -491,10 +492,24 @@ const Monthly: C = ({ slide }) => {
   );
 };
 
+const ChapterCover: C = ({ slide }) => (
+  <div className="chapter-cover">
+    <div className="chapter-copy">
+      <span className="chapter-rule" aria-hidden="true" />
+      <Title slide={slide} />
+      <p>{block(slide, 'abertura').text}</p>
+    </div>
+    <div className="chapter-index" aria-hidden="true">
+      <span>{getChapter(slide.chapter).number}</span>
+    </div>
+  </div>
+);
+
 export const compositions: Record<number, C> = {
+  27: ChapterCover,
   23: Metrics, 24: ResultsTable, 25: Monthly, 26: ResultsTable,
   0: ({ slide }) => (
-    <div className={slide.layout === 'abertura' ? 'brief divider' : 'brief'}>
+    <div className="brief">
       <Title slide={slide} />
       {slide.blocks.map(b => (
         <div className="brief-line" key={b.key}>

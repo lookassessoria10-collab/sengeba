@@ -1,4 +1,4 @@
-"""Confere o PDF: 22 páginas de 16 x 9 pol, texto de cada lâmina, links e cabeçalho %PDF."""
+"""Confere o PDF: 26 páginas de 16 x 9 pol, texto de cada lâmina, links e cabeçalho %PDF."""
 import re
 import sys
 import unicodedata
@@ -12,8 +12,8 @@ assert head == b'%PDF-', f'não é PDF: {head!r}'
 r = PdfReader(path)
 n = len(r.pages)
 problems = []
-if n != 22:
-    problems.append(f'{n} páginas (esperado 22)')
+if n != 26:
+    problems.append(f'{n} páginas (esperado 26)')
 
 def norm(s):
     s = unicodedata.normalize('NFKC', s)
@@ -22,27 +22,31 @@ def norm(s):
 # título, número de página e um dado essencial de cada lâmina
 expect = {
     1: ['A voz da engenharia', '18 dez 2026', 'propostas para 2027'],
-    2: ['171.097', '15.860', '5.491', '5.271', '1.200', '3.982'],
-    3: ['4.405', '4.547', '4.875', '5.271', '866', '19,7%'],
-    4: ['409', '8,4%', '18.020', '15.860', '12,0%', '5.491', '85,2%'],
+    2: ['Redes sociais', 'YouTube'],
+    3: ['171.097', '15.860', '5.491', '5.271', '1.200', '3.982'],
+    4: ['4.405', '4.547', '4.875', '5.271', '866', '19,7%'],
     5: ['13.535', '85%', '5.071', '4.156', '4.308', '2.325'],
-    6: ['188.796','2.205', '4.282', '241.625', '38.109'],
-    7: ['114', '192', '51', '25', '12', '5.663'],
-    8: ['Feijoada de Yemanjá', 'FEN', '21.661', '1.786'],
-    9: ['Concluídas', 'Em andamento', 'Zeentech'],
-    10: ['página inicial', 'Diagnóstico de 2024', 'Depois da atualização', 'Área do Associado'],
-    11: ['808', '720', '801', '94', '106', '108', '12.152', '15.492', '16.644', '1.152'],
-    12: ['746', '1.020', 'Rubens Paiva'],
-    13: ['Planejamento', '2027'],
-    14: ['Um benefício por semana', 'Escuta da Engenharia', 'Trilha prática do associado'],
-    15: ['90 anos', '27 de setembro de 2027', 'janeiro a setembro'],
-    16: ['piso profissional', 'Rubens Paiva'],
-    17: ['assembleia', 'lembrete'],
-    18: ['Meu primeiro contrato', 'Salvador', 'interior'],
-    19: ['Quintas da Engenharia', 'saneamento'],
-    20: ['depois do clique', 'secretaria'],
-    21: ['propostas', 'interior'],
-    22: ['cada prioridade', 'prazo'],
+    6: ['808', '720', '801', '94', '106', '108', '12.152', '15.492', '16.644', '1.152'],
+    7: ['746', '1.020', 'Rubens Paiva'],
+    8: ['Ações', 'eventos'],
+    9: ['114', '192', '51', '25', '12', '5.663'],
+    10: ['Feijoada de Yemanjá', 'FEN', '21.661', '1.786'],
+    11: ['Concluídas', 'Em andamento', 'Zeentech'],
+    12: ['página inicial', 'Diagnóstico de 2024', 'Depois da atualização', 'Área do Associado'],
+    13: ['Resultados', 'participação'],
+    14: ['409', '8,4%', '18.020', '15.860', '12,0%', '5.491', '85,2%'],
+    15: ['188.796', '2.205', '4.282', '241.625', '38.109'],
+    16: ['Instagram', 'YouTube', 'serviços'],
+    17: ['Planejamento', '2027'],
+    18: ['Um benefício por semana', 'Escuta da Engenharia', 'Trilha prática do associado'],
+    19: ['90 anos', '27 de setembro de 2027', 'janeiro a setembro'],
+    20: ['piso profissional', 'Rubens Paiva'],
+    21: ['assembleia', 'lembrete'],
+    22: ['Meu primeiro contrato', 'Salvador', 'interior'],
+    23: ['Quintas da Engenharia', 'saneamento'],
+    24: ['depois do clique', 'secretaria'],
+    25: ['iniciativas', 'interior'],
+    26: ['cada prioridade', 'prazo'],
 }
 banned = ['—', '–', '“', '”', 'Notas de apoio', 'vercel', 'Atue como']
 for i, page in enumerate(r.pages, start=1):
@@ -51,8 +55,8 @@ for i, page in enumerate(r.pages, start=1):
     if abs(w - 16) > 0.01 or abs(h - 9) > 0.01:
         problems.append(f'página {i}: {w:.2f} x {h:.2f} pol')
     text = norm(page.extract_text() or '')
-    if f'{i:02d} / 22' not in text and i != 1:
-        problems.append(f'página {i}: número "{i:02d} / 22" ausente')
+    if f'{i:02d} / 26' not in text and i != 1:
+        problems.append(f'página {i}: número "{i:02d} / 26" ausente')
     for e in expect.get(i, []):
         squeezed = text.replace(' ', '').casefold()
         if e.casefold() not in text.casefold() and e.replace(' ', '').casefold() not in squeezed:
@@ -77,4 +81,4 @@ if problems:
     for p in problems:
         print(' -', p)
     sys.exit(1)
-print('OK: texto das 22 lâminas conferido.')
+print('OK: texto das 26 lâminas conferido.')

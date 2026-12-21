@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { getSlide, initiatives, pad } from '../content';
+import { getSlide, initiatives, pad, TOTAL } from '../content';
 import type { Initiative } from '../content';
 import { block } from '../slides/parts';
 import { priorities } from '../lib/storage';
@@ -11,7 +11,7 @@ function slidesLabel(list: number[]) {
 }
 
 export function buildSummary(selected: Initiative[]) {
-  const s22 = getSlide(22)!;
+  const closing = getSlide(TOTAL)!;
   const lines = [
     'SENGE-BA | Reunião com a Look Assessoria de Comunicação',
     '18 de dezembro de 2026',
@@ -26,9 +26,9 @@ export function buildSummary(selected: Initiative[]) {
       `   Próximo passo: ${it.nextStep}`,
     );
   });
-  lines.push('', 'Próximos passos apresentados na lâmina 22:');
+  lines.push('', `Próximos passos da lâmina ${TOTAL}`);
   for (const k of ['jan', 'fev', 'mar']) {
-    const b = block(s22, k);
+    const b = block(closing, k);
     lines.push(`- ${b.label}: ${b.text}`);
   }
   lines.push('', 'Seleção de trabalho feita neste navegador para orientar a conversa.');
@@ -93,9 +93,9 @@ export function Priorities() {
           seleção fica salva apenas neste navegador.
         </p>
         <p className="page-lede page-lede--small">
-          As <a href="#s/14">ações já previstas</a> ficam fora desta escolha. <a href="#s/15">Ver as propostas na apresentação integral</a>.
+          As <a href="#s/18">ações já previstas</a> ficam fora desta escolha. <a href="#s/19">Ver as propostas na apresentação integral</a>.
         </p>
-        <a className="btn" href="#s/22">Continuar para as decisões</a>
+        <a className="btn" href={`#s/${TOTAL}`}>Continuar para as decisões</a>
       </header>
 
       <div className="prio">

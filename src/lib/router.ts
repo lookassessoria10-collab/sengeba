@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { TOTAL, pad, percurso } from '../content';
+import { TOTAL, pad, percurso, interests } from '../content';
 import type { Duration, InterestId } from '../content';
 
 export type Route =
@@ -13,7 +13,7 @@ export type Route =
   | { name: 'leitura'; n?: number }
   | { name: 'imprimir' };
 
-const INTERESTS: InterestId[] = ['entregas', 'resultados', 'projetos-2027'];
+const INTERESTS: InterestId[] = interests.map(item => item.id);
 
 export function parseHash(hash: string): Route {
   const h = decodeURIComponent(hash.replace(/^#\/?/, ''));

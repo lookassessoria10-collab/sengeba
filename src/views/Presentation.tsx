@@ -168,12 +168,12 @@ export function Presentation(props: Props) {
           Início
         </a>
         <p className="deck-chapter">
-          <span className="deck-chapter-n">{n <= 12 ? 'Balanço' : 'Planejamento 2027'} / {chapter.number}</span>
-          <span className="deck-chapter-t">{chapter.title}</span>
+          <span className="deck-chapter-n">{n === 1 ? 'SENGE-BA' : 'Capítulo ' + chapter.number}</span>
+          <span className="deck-chapter-t">{n === 1 ? 'Balanço da comunicação' : chapter.title}</span>
         </p>
         <div className="deck-tools">
-          {(n === 11 || n === 12) && <a className="context-action" href="#acervo">Acervo</a>}
-          {n === 21 && <a className="context-action" href="#prioridades">Escolher</a>}
+          {slide.kicker === 'YouTube' && <a className="context-action" href="#acervo">Acervo</a>}
+          {slide.id === 'prioridades' && <a className="context-action" href="#prioridades">Escolher</a>}
           <button type="button" className="tool" onClick={openToc} aria-keyshortcuts="S" title="Sumário (S)">
             Sumário
           </button>
@@ -274,16 +274,16 @@ export function Presentation(props: Props) {
         </p>
         <nav className="chapters-bar" aria-label="Capítulos">
           {chapters.map((ch) => {
-            const list = slides.filter((s) => s.chapter === ch.id);
-            const first = ch.id === 'c01' ? 2 : list[0].n;
+            const list = slides.filter((s) => s.chapter === ch.id && s.layout !== 'capa');
+            const first = list[0].n;
             return (
               <a
                 key={ch.id}
                 href={`#s/${pad(first)}`}
-                className={`chap-seg ${ch.id === slide.chapter ? 'is-current' : ''}`}
+                className={`chap-seg ${n > 1 && ch.id === slide.chapter ? 'is-current' : ''}`}
                 aria-label={`Capítulo ${ch.number}: ${ch.title}, a partir da lâmina ${pad(first)}`}
-                aria-current={ch.id === slide.chapter ? 'true' : undefined}
-                style={{ flexGrow: list.length }}
+                aria-current={n > 1 && ch.id === slide.chapter ? 'true' : undefined}
+                style={{ flexGrow: 1 }}
               >
                 <span className="chap-seg-cells" aria-hidden="true">
                   {list.map((s) => (
@@ -305,7 +305,7 @@ export function Presentation(props: Props) {
             Anterior
           </button>
           {props.kind === 'full' && n === TOTAL ? (
-            <a className="btn btn--primary" href="#s/02">Ver resultados</a>
+            <a className="btn btn--primary" href="#s/13">Ver resultados</a>
           ) : (
           <button type="button" className="btn btn--primary" onClick={next} disabled={!hasNext}>
             {props.kind === 'percurso' && index === seq.length - 1 ? 'Concluir percurso' : 'Próxima'}

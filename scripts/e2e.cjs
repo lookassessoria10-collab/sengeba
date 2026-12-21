@@ -30,10 +30,11 @@ function check(cond, msg) {
 }
 
 const EXPECTED = {
-  'entregas/3': [7,8,9,10,11,12],
-  'entregas/8': [7,8,9,10,11,12],
-  'resultados/8': [2,3,4,5,6],
-  'projetos-2027/8': [13,14,15,16,17,18,19,20,21,22],
+  'entregas/3': [8,9,10,11,12],
+  'entregas/8': [8,9,10,11,12],
+  'redes/8': [2,3,4,5,6,7],
+  'resultados/8': [13,14,15,16],
+  'projetos-2027/8': [17,18,19,20,21,22,23,24,25,26],
 };
 
 (async () => {
@@ -64,14 +65,21 @@ const EXPECTED = {
     await page.goto(base);
     await page.waitForSelector('.hero-title');
     check((await page.locator('.hero-results dd').allTextContents()).join(',') === '171.097,15.860,5.491', 'métricas na abertura');
-    check((await page.locator('.all-results').getAttribute('href')) === '#s/02', 'atalho direto para Instagram');
-    for (const t of ['Entregas, site e YouTube', 'Sumário', 'Planejamento 2027', 'Baixar PDF']) {
+    check((await page.locator('.all-results').getAttribute('href')) === '#s/03', 'atalho direto para Instagram');
+    for (const t of ['Sumário', 'Versão em texto', 'Baixar PDF']) {
       check((await page.locator('.access-list a', { hasText: t }).count()) === 1, `acesso: ${t}`);
     }
     const qs = await page.locator('.question-list a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
     check(qs.length === 0, `atalhos em pergunta: ${qs}`);
     check(await noHScroll(page), 'sem rolagem horizontal');
     await page.screenshot({ path: path.join(OUT, 'inicio-1440.png') });
+
+    for (const [num, title] of [['02','Redes sociais'],['08','Ações'],['13','Resultados'],['17','Planejamento 2027']]) {
+      await page.click('.home-chapters > a[href="#s/' + num + '"]');
+      check(await page.locator('.chapter-cover .slide-title').innerText() === title, 'capa de ' + title);
+      check(await page.locator('.chap-seg.is-current').getAttribute('href') === '#s/' + num, 'navegação de ' + title);
+      await page.click('.deck-home');
+    }
 
     // Guia e percurso
     await page.click('text=Iniciar apresentação');
@@ -85,24 +93,24 @@ const EXPECTED = {
     await page.screenshot({ path: path.join(OUT, 'guia-1440.png') });
     await page.click('button:has-text("Começar o percurso")');
     check((await hash(page)) === '#percurso/resultados/8/1', 'percurso começa na etapa 1');
-    check((await page.locator('.trail-steps a').count()) === 5, 'percurso com cinco lâminas');
+    check((await page.locator('.trail-steps a').count()) === 4, 'percurso com quatro lâminas');
     await page.keyboard.press('ArrowRight');
     check((await hash(page)) === '#percurso/resultados/8/2', 'seta avança no percurso');
-    check((await page.locator('.slide-frame--screen .slide').getAttribute('data-slide')) === '3', 'etapa 2 = lâmina 03');
-    check((await page.locator('.trail-count').textContent()).trim() === '2 de 5', 'progresso do percurso 2 de 5');
+    check((await page.locator('.slide-frame--screen .slide').getAttribute('data-slide')) === '14', 'etapa 2 = lâmina 14');
+    check((await page.locator('.trail-count').textContent()).trim() === '2 de 4', 'progresso do percurso 2 de 4');
     await page.screenshot({ path: path.join(OUT, 'percurso-1440.png') });
     await page.goBack();
     check((await hash(page)) === '#percurso/resultados/8/1', 'Voltar do navegador retorna à etapa anterior');
     await page.goForward();
     await page.click('text=Sair do percurso');
-    check((await hash(page)) === '#s/03', 'Sair do percurso leva à mesma lâmina na apresentação integral');
+    check((await hash(page)) === '#s/14', 'Sair do percurso leva à mesma lâmina na apresentação integral');
     for (const k of Object.keys(EXPECTED)) {
       await page.goto(base + '#percurso/' + k + '/1');
       const steps = await page.locator('.trail-steps a').allTextContents();
       check(steps.map(Number).join(',') === EXPECTED[k].join(','), `percurso ${k}: ${steps.join(' ')}`);
     }
     // Fim do percurso
-    await page.goto(base + '#percurso/entregas/3/6');
+    await page.goto(base + '#percurso/entregas/3/5');
     await page.click('button:has-text("Concluir percurso")');
     check((await hash(page)) === '#percurso/entregas/3/fim', 'Concluir percurso mostra o fim');
     check((await page.locator('.trail-end a[href="#s/01"]').count()) === 1, 'fim oferece apresentação integral');
@@ -112,11 +120,13 @@ const EXPECTED = {
     await page.waitForSelector('.slide[data-slide="12"]');
     await page.reload();
     check((await page.locator('.stage .slide').getAttribute('data-slide')) === '12', 'recarga mantém #s/12');
-    check((await page.locator('.deck-chapter-t').textContent()).includes('Entregas, site e YouTube'), 'capítulo no topo');
+    check((await page.locator('.deck-chapter-t').textContent()).includes('Ações'), 'capítulo no topo');
     check((await page.locator('.chap-seg').count()) === 4, 'barra segmentada com quatro capítulos');
     const box = await page.locator('.stage-inner').boundingBox();
     check(box && Math.abs(box.width / box.height - 16 / 9) < 0.02, `lâmina em 16:9 (${box && (box.width / box.height).toFixed(3)})`);
     check(box && box.y >= 0 && box.y + box.height <= 900, 'lâmina inteira visível');
+    await page.locator('.stage .slide-img img').evaluate(img => img.decode());
+    check(await page.locator('.stage .slide a').evaluateAll(links => links.every(a => getComputedStyle(a).color !== 'rgb(255, 255, 255)')), 'links visíveis no fundo claro');
     await page.screenshot({ path: path.join(OUT, 'lamina12-1440.png') });
     await page.keyboard.press('ArrowRight');
     check((await hash(page)) === '#s/13', 'seta direita avança');
@@ -158,44 +168,44 @@ const EXPECTED = {
 
     await page.click('.all-results');
     check((await page.locator('.metrics-grid dd').count()) === 6, 'painel com seis indicadores');
-    await page.goto(base + '#s/04');
+    await page.goto(base + '#s/14');
     check((await page.locator('.results-table tbody tr').count()) === 5, 'cinco comparações entre anos');
     await page.goto(base + '#s/05');
     check((await page.locator('.monthly strong').count()) === 11, 'gráfico com 11 meses');
-    await page.goto(base + '#s/22');
-    await page.click('.deck-nav a[href="#s/02"]');
-    check((await hash(page)) === '#s/02', 'fim permite rever resultados');
+    await page.goto(base + '#s/26');
+    await page.click('.deck-nav a[href="#s/13"]');
+    check((await hash(page)) === '#s/13', 'fim permite rever resultados');
 
     // Lâminas interativas
-    await page.goto(base + '#s/10');
-    await page.waitForSelector('.stage .slide[data-slide="10"]');
-    check(await page.locator('.stage .state--antes').isVisible(), 'lâmina 10 mostra o diagnóstico de 2024');
-    check(await page.locator('.stage .state--depois').isVisible(), 'lâmina 10 mostra a página depois da atualização');
-    check(await page.locator('.stage .slide-img img').evaluate((i) => i.complete && i.naturalWidth > 0), 'lâmina 10 carrega a ilustração');
-    await page.goto(base + '#s/09');
-    const counts = await page.locator('.stage .count-n').allTextContents();
-    check(counts.join(',') === '8,2', `lâmina 09: ações atuais (${counts})`);
-    check((await page.locator('.stage .count--entregue, .stage .count--em-andamento, .stage .count--prevista').count()) === 2, 'lâmina 09 separa os dois grupos');
     await page.goto(base + '#s/12');
+    await page.waitForSelector('.stage .slide[data-slide="12"]');
+    check(await page.locator('.stage .state--antes').isVisible(), 'lâmina 12 mostra o diagnóstico de 2024');
+    check(await page.locator('.stage .state--depois').isVisible(), 'lâmina 12 mostra a página depois da atualização');
+    check(await page.locator('.stage .slide-img img').evaluate((i) => i.complete && i.naturalWidth > 0), 'lâmina 12 carrega a ilustração');
+    await page.goto(base + '#s/11');
+    const counts = await page.locator('.stage .count-n').allTextContents();
+    check(counts.join(',') === '8,2', `lâmina 11: ações atuais (${counts})`);
+    check((await page.locator('.stage .count--entregue, .stage .count--em-andamento, .stage .count--prevista').count()) === 2, 'lâmina 11 separa os dois grupos');
+    await page.goto(base + '#s/07');
     const t12 = await page.locator('.stage .slide').innerText();
-    check(t12.includes('746') && t12.includes('1.020') && !/%/.test(t12), 'lâmina 12: 746 e 1.020 sem taxa de crescimento');
+    check(t12.includes('746') && t12.includes('1.020') && !/%/.test(t12), 'lâmina 07: 746 e 1.020 sem taxa de crescimento');
 
     // Sumário e busca sem acento
     await page.goto(base + '#sumario');
-    check((await page.locator('.toc-list li').count()) === 22, 'sumário lista 22 lâminas');
+    check((await page.locator('.toc-list li').count()) === 26, 'sumário lista 26 lâminas');
     await page.fill('input[type="search"]', 'politecnica');
     const hits = await page.locator('.toc-list a .toc-n').allTextContents();
-    check(hits.includes('12'), `busca ignora acentos (politecnica → ${hits})`);
+    check(hits.includes('07'), `busca ignora acentos (politecnica → ${hits})`);
     check((await page.locator('.toc-snippet mark').count()) > 0, 'trecho com destaque');
     await page.reload();
     check((await page.inputValue('input[type="search"]')) === 'politecnica', 'busca mantida na recarga');
     await page.fill('input[type="search"]', 'zzqxw');
     check(await page.locator('.toc-empty').isVisible(), 'estado vazio da busca');
     await page.click('.toc-empty button:has-text("Limpar busca")');
-    check((await page.locator('.toc-list li').count()) === 22, 'limpar busca restaura o sumário');
+    check((await page.locator('.toc-list li').count()) === 26, 'limpar busca restaura o sumário');
     await page.fill('input[type="search"]', 'ASSEMBLEIA');
     const hitsA = await page.locator('.toc-list a .toc-n').allTextContents();
-    check(hitsA.includes('09'), 'busca sem diferenciar maiúsculas');
+    check(hitsA.includes('11'), 'busca sem diferenciar maiúsculas');
     await page.screenshot({ path: path.join(OUT, 'sumario-1440.png') });
 
     // Acervo
@@ -267,7 +277,7 @@ const EXPECTED = {
     await page.goto(base);
     check(await noHScroll(page), 'início sem rolagem horizontal');
     await page.screenshot({ path: path.join(OUT, 'inicio-1280.png') });
-    for (const n of ['01', '07', '15', '17']) {
+    for (const n of Array.from({length:26}, (_,i)=>String(i+1).padStart(2,'0'))) {
       await page.goto(base + '#s/' + n);
       await page.waitForSelector(`.stage .slide[data-slide="${Number(n)}"]`);
       const box = await page.locator('.stage-inner').boundingBox();
@@ -275,7 +285,7 @@ const EXPECTED = {
       const ctrls = await page.locator('.deck-bottom').boundingBox();
       check(ctrls.y + ctrls.height <= 720, `controles visíveis na lâmina ${n}`);
     }
-    await page.screenshot({ path: path.join(OUT, 'lamina17-1280.png') });
+    await page.screenshot({ path: path.join(OUT, 'lamina26-1280.png') });
     await page.keyboard.press('Tab');
     const focusVisible = await page.evaluate(() => {
       const el = document.activeElement;
@@ -312,7 +322,7 @@ const EXPECTED = {
     check((await hash(page)) === '#s/12', 'deslizar avança para a lâmina 12');
     await page.click('.deck-tools a:has-text("Leitura")');
     check((await hash(page)) === '#leitura/12', 'alternar para leitura vertical');
-    check((await page.locator('.reading-slide').count()) === 22, 'leitura com as 22 lâminas em texto');
+    check((await page.locator('.reading-slide').count()) === 26, 'leitura com as 26 lâminas em texto');
     await page.screenshot({ path: path.join(OUT, 'leitura-390.png') });
     for (const h of ['#guia', '#sumario', '#acervo', '#prioridades']) {
       await page.goto(base + h);

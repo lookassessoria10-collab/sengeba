@@ -8,7 +8,7 @@ declare global {
   }
 }
 
-/** Rota de impressão: as 22 lâminas montadas, sem controles. Usada pelo gerador de PDF. */
+/** Rota de impressão: todas as lâminas montadas, sem controles. Usada pelo gerador de PDF. */
 export function Print() {
   useEffect(() => {
     document.documentElement.classList.add('print-route');

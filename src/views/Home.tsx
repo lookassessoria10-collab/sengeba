@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { getSlide, pad, publicLinks } from '../content';
+import { getSlide, pad, interests, TOTAL } from '../content';
 import { resume } from '../lib/storage';
 import type { ResumePoint } from '../lib/storage';
 export const PDF_HREF = './SENGE-BA-2024-2027.pdf';
 
-const highlights = getSlide(2)!.blocks.slice(0, 3);
+const highlights = getSlide(3)!.blocks.slice(0, 3);
 
 export function Home() {
   const [res, setRes] = useState<ResumePoint | null>(null);
@@ -32,45 +32,43 @@ export function Home() {
               </a>
               {res && res.n > 1 && (
                 <a className="hero-resume" href={res.hash}>
-                  Retomar na lâmina {pad(res.n)}: {res.label}
+                  Retomar na lâmina {pad(res.n)} · {res.label}
                 </a>
               )}
             </div>
           </div>
-          <aside className="hero-results" aria-label="Resultados do Instagram">
-            <h2><a href={publicLinks.instagram} target="_blank" rel="noreferrer">Instagram do SENGE-BA</a></h2>
-            <p>Janeiro a novembro de 2026</p>
-            <dl>
-              {highlights.map(b => <div key={b.key}><dt>{b.label}</dt><dd>{b.value}</dd></div>)}
-            </dl>
-            <a className="all-results" href="#s/02">Ver métricas do Instagram <span aria-hidden="true">→</span></a>
-          </aside>
+          <nav className="home-chapters" aria-label="Capítulos">
+            <p className="home-index">Capítulos</p>
+            {interests.map((item, i) => (
+              <a key={item.id} href={`#s/${pad(item.short[0])}`}>
+                <span className="home-number">{pad(i + 1)}</span>
+                <span>{item.label}</span>
+                <span className="home-arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+            <div className="access-list">
+              <a href="#sumario">Sumário</a>
+              <a href="#leitura">Versão em texto</a>
+              <a href={PDF_HREF} download="SENGE-BA-2024-2027.pdf" type="application/pdf">Baixar PDF</a>
+            </div>
+          </nav>
         </div>
       </section>
 
-      <section className="home-access" aria-labelledby="access-t">
-        <h2 id="access-t" className="sr-only">
-          Acessos
-        </h2>
-        <ul className="access-list">
-          <li><a href="#s/07"><span className="access-k">2024 a 2026</span><span className="access-t">Entregas, site e YouTube</span></a></li>
-          <li><a href="#s/13"><span className="access-k">Agenda e propostas</span><span className="access-t">Planejamento 2027</span></a></li>
-          <li><a href="#sumario"><span className="access-k">22 lâminas</span><span className="access-t">Sumário</span></a></li>
-          <li>
-            <a href={PDF_HREF} download="SENGE-BA-2024-2027.pdf" type="application/pdf">
-              <span className="access-k">PDF 16:9</span>
-              <span className="access-t">Baixar PDF</span>
-            </a>
-          </li>
-        </ul>
-      </section>
-
+      <aside className="hero-results" aria-label="Instagram de janeiro a novembro de 2026">
+        <div>
+          <h2>Instagram</h2>
+          <p>Janeiro a novembro de 2026</p>
+        </div>
+        <dl>
+          {highlights.map(b => <div key={b.key}><dt>{b.label}</dt><dd>{b.value}</dd></div>)}
+        </dl>
+        <a className="all-results" href="#s/03">Ver métricas <span aria-hidden="true">→</span></a>
+      </aside>
       <footer className="home-foot">
         <p>SENGE-BA | Sindicato dos Engenheiros da Bahia</p>
-        <p>Look Assessoria de Comunicação | Dezembro de 2026</p>
-        <p>
-          <a href="#leitura">Versão em texto</a>
-        </p>
+        <p>Look Assessoria de Comunicação</p>
+        <p>{TOTAL} lâminas</p>
       </footer>
     </div>
   );
