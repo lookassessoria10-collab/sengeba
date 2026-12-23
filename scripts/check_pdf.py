@@ -1,4 +1,4 @@
-"""Confere o PDF: 26 páginas de 16 x 9 pol, texto de cada lâmina, links e cabeçalho %PDF."""
+"""Confere o PDF: 31 páginas de 16 x 9 pol, texto de cada lâmina, links e cabeçalho %PDF."""
 import re
 import sys
 import unicodedata
@@ -12,8 +12,8 @@ assert head == b'%PDF-', f'não é PDF: {head!r}'
 r = PdfReader(path)
 n = len(r.pages)
 problems = []
-if n != 26:
-    problems.append(f'{n} páginas (esperado 26)')
+if n != 31:
+    problems.append(f'{n} páginas (esperado 31)')
 
 def norm(s):
     s = unicodedata.normalize('NFKC', s)
@@ -39,14 +39,19 @@ expect = {
     16: ['Instagram', 'YouTube', 'serviços'],
     17: ['Planejamento', '2027'],
     18: ['Um benefício por semana', 'Escuta da Engenharia', 'Trilha prática do associado'],
-    19: ['90 anos', '27 de setembro de 2027', 'janeiro a setembro'],
-    20: ['piso profissional', 'Rubens Paiva'],
-    21: ['assembleia', 'lembrete'],
-    22: ['Meu primeiro contrato', 'Salvador', 'interior'],
-    23: ['Quintas da Engenharia', 'saneamento'],
-    24: ['depois do clique', 'secretaria'],
-    25: ['iniciativas', 'interior'],
-    26: ['cada prioridade', 'prazo'],
+    19: ['Lia', 'Caio', 'associados'],
+    20: ['sete dias', 'voto', 'Área do Associado'],
+    21: ['Engenharia à vista', 'IA', 'energia eólica'],
+    22: ['Biblioteca', 'Curadoria'],
+    23: ['drenagem', 'Barros', 'Carelli', 'Clube de leitura'],
+    24: ['90 anos', '27 de setembro de 2027', 'janeiro a setembro'],
+    25: ['piso profissional', 'Rubens Paiva'],
+    26: ['assembleia', 'lembrete'],
+    27: ['Meu primeiro contrato', 'Salvador', 'interior', '30 dias'],
+    28: ['Quintas da Engenharia', 'abastecimento de água', 'mapa da Bahia'],
+    29: ['depois do clique', 'secretaria'],
+    30: ['iniciativas', 'interior', 'Biblioteca', 'Personagem'],
+    31: ['cada prioridade', 'prazo'],
 }
 banned = ['—', '–', '“', '”', 'Notas de apoio', 'vercel', 'Atue como']
 for i, page in enumerate(r.pages, start=1):
@@ -55,8 +60,8 @@ for i, page in enumerate(r.pages, start=1):
     if abs(w - 16) > 0.01 or abs(h - 9) > 0.01:
         problems.append(f'página {i}: {w:.2f} x {h:.2f} pol')
     text = norm(page.extract_text() or '')
-    if f'{i:02d} / 26' not in text and i != 1:
-        problems.append(f'página {i}: número "{i:02d} / 26" ausente')
+    if f'{i:02d} / 31' not in text and i != 1:
+        problems.append(f'página {i}: número "{i:02d} / 31" ausente')
     for e in expect.get(i, []):
         squeezed = text.replace(' ', '').casefold()
         if e.casefold() not in text.casefold() and e.replace(' ', '').casefold() not in squeezed:
@@ -76,9 +81,11 @@ for i, page in enumerate(r.pages, start=1):
 print(f'{path}: {n} páginas de 16 x 9 pol, {len(links)} links clicáveis')
 for i, u in links:
     print(f'  p{i:02d} {u}')
+if len(set(u for pg, u in links if pg == 23)) < 2:
+    problems.append('Esperados dois artigos clicáveis na página 23')
 if problems:
     print('PROBLEMAS:')
     for p in problems:
         print(' -', p)
     sys.exit(1)
-print('OK: texto das 26 lâminas conferido.')
+print('OK: texto das 31 lâminas conferido.')

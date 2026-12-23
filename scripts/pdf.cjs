@@ -34,7 +34,7 @@ const OUT = path.join(ROOT, 'public', 'SENGE-BA-2024-2027.pdf');
     await page.waitForFunction(() => window.__PRINT_READY__ === true, null, { timeout: 30000 });
     await page.emulateMedia({ media: 'print', reducedMotion: 'reduce' });
     const count = await page.locator('.print-page').count();
-    if (count !== 26) throw new Error(`Esperadas 26 lâminas na rota de impressão, encontradas ${count}.`);
+    if (count !== 31) throw new Error(`Esperadas 31 lâminas na rota de impressão, encontradas ${count}.`);
     if (errors.length) throw new Error('Erros na página: ' + errors.join('; '));
     await page.pdf({
       path: OUT,

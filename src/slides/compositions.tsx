@@ -1,3 +1,4 @@
+import { Characters, Episode, Collection, Decisions } from './Ideas';
 import type { ReactNode } from 'react';
 import type { Slide } from '../content';
 import { getChapter } from '../content';
@@ -506,7 +507,7 @@ const ChapterCover: C = ({ slide }) => (
 );
 
 export const compositions: Record<number, C> = {
-  27: ChapterCover,
+  27: ChapterCover, 28: Characters, 29: Episode, 30: Collection, 31: Decisions,
   23: Metrics, 24: ResultsTable, 25: Monthly, 26: ResultsTable,
   0: ({ slide }) => (
     <div className="brief">

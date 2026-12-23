@@ -455,7 +455,7 @@ export const slides: Slide[] = [
       {
         "key": "abertura",
         "kind": "lede",
-        "text": "Produção de conteúdo, eventos e atualização do site do sindicato."
+        "text": "Conteúdo, eventos e serviços de 2024 a 2026. As novas ações começam na lâmina 19."
       }
     ],
     "links": [],
@@ -810,7 +810,7 @@ export const slides: Slide[] = [
       {
         "key": "abertura",
         "kind": "lede",
-        "text": "A agenda do trimestre e quatro propostas para celebrar os 90 anos do sindicato."
+        "text": "A agenda do trimestre e sete novas ações para os associados."
       }
     ],
     "links": [],
@@ -868,11 +868,214 @@ export const slides: Slide[] = [
     "template": 19
   },
   {
-    "id": "s17-90-anos-em-nove-historias",
-    "n": 19,
+    "id": "personagem",
     "chapter": "c04",
-    "kicker": "Proposta 1 de 4",
-    "sub": "Setembro de 2027",
+    "template": 28,
+    "layout": "proposta",
+    "kicker": "Proposta 1 de 7",
+    "sub": "Personagem do SENGE-BA",
+    "title": "Quem vai apresentar o SENGE-BA?",
+    "blocks": [
+      {
+        "key": "tema",
+        "kind": "item",
+        "label": "Pauta de estreia",
+        "text": "Por que uma rua alaga e a outra não?"
+      },
+      {
+        "key": "a",
+        "kind": "item",
+        "label": "A · Lia",
+        "text": "Começa com uma pergunta de quem mora no bairro e leva a dúvida a um associado."
+      },
+      {
+        "key": "b",
+        "kind": "item",
+        "label": "B · Caio",
+        "text": "Abre uma planta da rua e convida um associado a mostrar o caminho da água."
+      },
+      {
+        "key": "nota",
+        "kind": "item",
+        "label": "Escolha dos associados",
+        "text": "Os nomes são provisórios. Os associados escolhem quem vai apresentar a série."
+      }
+    ],
+    "links": [],
+    "status": [
+      "proposta"
+    ],
+    "tone": "claro",
+    "n": 19
+  },
+  {
+    "id": "escolha-associados",
+    "chapter": "c04",
+    "template": 0,
+    "layout": "proposta",
+    "kicker": "Proposta 1 de 7",
+    "sub": "Votação dos associados",
+    "title": "Uma pauta, dois vídeos e um voto",
+    "blocks": [
+      {
+        "key": "teste",
+        "kind": "item",
+        "label": "Apresentação",
+        "text": "Lia começa na rua, com a pergunta de um morador. Caio começa pelo mapa. Os associados assistem a dois vídeos de 20 segundos sobre alagamentos."
+      },
+      {
+        "key": "escolha",
+        "kind": "item",
+        "label": "Votação",
+        "text": "A proposta é abrir a votação por sete dias na Área do Associado. Cada associado escolhe Lia ou Caio, com direito a um voto."
+      },
+      {
+        "key": "estreia",
+        "kind": "item",
+        "label": "Estreia",
+        "text": "O SENGE-BA divulga o resultado e apresenta o personagem vencedor no primeiro episódio. Os associados enviam as próximas perguntas."
+      }
+    ],
+    "links": [],
+    "status": [
+      "proposta"
+    ],
+    "tone": "claro",
+    "n": 20
+  },
+  {
+    "id": "serie-ia",
+    "chapter": "c04",
+    "template": 29,
+    "layout": "proposta",
+    "kicker": "Proposta 2 de 7",
+    "sub": "Série com inteligência artificial",
+    "title": "Engenharia à vista",
+    "blocks": [
+      {
+        "key": "intro",
+        "kind": "item",
+        "label": "Formato",
+        "text": "Um vídeo de 60 segundos por mês. A estreia aborda a chuva. Os próximos temas são energia eólica e abastecimento de água."
+      },
+      {
+        "key": "1",
+        "kind": "item",
+        "label": "A pergunta",
+        "text": "Por que uma rua alaga e a outra não? O personagem apresenta a dúvida de um morador."
+      },
+      {
+        "key": "2",
+        "kind": "item",
+        "label": "A cena com IA",
+        "text": "Uma animação mostra a mesma chuva em duas ruas, uma asfaltada e outra com áreas permeáveis."
+      },
+      {
+        "key": "3",
+        "kind": "item",
+        "label": "A resposta",
+        "text": "Um associado explica o que muda. O vídeo leva ao artigo e convida o público a enviar outra pergunta."
+      },
+      {
+        "key": "nota",
+        "kind": "item",
+        "label": "Revisão",
+        "text": "Um profissional revisa o roteiro e as imagens antes da publicação. As cenas geradas por IA recebem uma identificação."
+      }
+    ],
+    "links": [],
+    "status": [
+      "proposta"
+    ],
+    "tone": "claro",
+    "n": 21
+  },
+  {
+    "id": "biblioteca",
+    "chapter": "c04",
+    "template": 0,
+    "layout": "proposta",
+    "kicker": "Proposta 3 de 7",
+    "sub": "Conhecimento técnico",
+    "title": "Biblioteca de Engenharia da Bahia",
+    "blocks": [
+      {
+        "key": "busca",
+        "kind": "item",
+        "label": "Consulta no site",
+        "text": "O associado busca por tema, especialidade ou município. O acervo começa com drenagem, energia e infraestrutura."
+      },
+      {
+        "key": "leitura",
+        "kind": "item",
+        "label": "Cada artigo",
+        "text": "Uma ficha traz a pergunta central, um resumo, a aplicação prática, os autores, o ano e o link para a publicação original."
+      },
+      {
+        "key": "autoria",
+        "kind": "item",
+        "label": "Curadoria coletiva",
+        "text": "Associados indicam estudos ou enviam artigos próprios. A cada mês, uma comissão técnica seleciona três leituras e convida um autor para uma conversa."
+      }
+    ],
+    "links": [],
+    "status": [
+      "proposta"
+    ],
+    "tone": "claro",
+    "n": 22
+  },
+  {
+    "id": "biblioteca-piloto",
+    "chapter": "c04",
+    "template": 30,
+    "layout": "proposta",
+    "kicker": "Proposta 3 de 7",
+    "sub": "Exemplo de coleção",
+    "title": "Chuva e drenagem em Salvador",
+    "blocks": [
+      {
+        "key": "salvador",
+        "kind": "item",
+        "label": "Onde a água se acumula?",
+        "text": "Brandão, Santos e Carelli · 2016\nUm estudo sobre a distribuição dos alagamentos na cidade.\n[Abrir artigo](https://investigacionesgeograficas.uchile.cl/index.php/IG/article/view/41433)"
+      },
+      {
+        "key": "piso",
+        "kind": "item",
+        "label": "O que muda com o piso?",
+        "text": "Barros e Boaventura · 2020\nUm experimento compara o escoamento da água em pavimentos permeáveis.\n[Abrir artigo](https://revistas.ufg.br/reec/article/view/61831)"
+      },
+      {
+        "key": "clube",
+        "kind": "item",
+        "label": "Clube de leitura",
+        "text": "Em 30 minutos, um associado apresenta um caso do seu município e os colegas discutem quais dados faltam para avaliar o problema."
+      }
+    ],
+    "links": [
+      {
+        "label": "Abrir artigo",
+        "href": "https://investigacionesgeograficas.uchile.cl/index.php/IG/article/view/41433"
+      },
+      {
+        "label": "Abrir artigo",
+        "href": "https://revistas.ufg.br/reec/article/view/61831"
+      }
+    ],
+    "status": [
+      "proposta"
+    ],
+    "tone": "claro",
+    "source": "Investigaciones Geográficas, 2016, e Revista Eletrônica de Engenharia Civil, 2020",
+    "n": 23
+  },
+  {
+    "id": "s17-90-anos-em-nove-historias",
+    "n": 24,
+    "chapter": "c04",
+    "kicker": "Proposta 4 de 7",
+    "sub": "90 anos do SENGE-BA",
     "title": "Nove histórias para os 90 anos do SENGE-BA",
     "question": "Como contar 90 anos em nove histórias?",
     "blocks": [
@@ -885,7 +1088,7 @@ export const slides: Slide[] = [
         "key": "ritmo",
         "kind": "proposta",
         "status": "proposta",
-        "text": "De janeiro a setembro, publicar uma história por mês. Uma foto do acervo reúne um associado que viveu aquele momento e alguém que está entrando na profissão."
+        "text": "De janeiro a setembro, publicar uma história por mês. Uma foto do acervo aproxima um associado que viveu aquele momento de alguém que está entrando na profissão."
       },
       {
         "key": "aniversario",
@@ -909,9 +1112,9 @@ export const slides: Slide[] = [
   },
   {
     "id": "s18-primeiro-episodio",
-    "n": 20,
+    "n": 25,
     "chapter": "c04",
-    "kicker": "Proposta 1 de 4",
+    "kicker": "Proposta 4 de 7",
     "sub": "Episódio de abertura",
     "title": "Quando você descobriu o piso profissional?",
     "blocks": [
@@ -946,7 +1149,7 @@ export const slides: Slide[] = [
   {
     "id": "comunicacao-assembleias",
     "title": "Como mobilizar a categoria nas assembleias",
-    "kicker": "Proposta 2 de 4",
+    "kicker": "Proposta 5 de 7",
     "blocks": [
       {
         "key": "antes",
@@ -964,7 +1167,7 @@ export const slides: Slide[] = [
         "key": "retorno",
         "kind": "item",
         "label": "No grupo",
-        "text": "Compartilhar o link e retomar os pontos pendentes na convocação seguinte."
+        "text": "Compartilhar um áudio de até um minuto com as decisões e o link do resumo. Retomar as pendências na convocação seguinte."
       }
     ],
     "tone": "claro",
@@ -974,29 +1177,29 @@ export const slides: Slide[] = [
     "layout": "diagrama",
     "links": [],
     "template": 0,
-    "n": 21,
+    "n": 26,
     "chapter": "c04",
     "sub": "Mobilização"
   },
   {
     "id": "s20-primeiro-contrato",
-    "n": 22,
+    "n": 27,
     "chapter": "c04",
-    "kicker": "Proposta 3 de 4",
-    "sub": "Universidades",
+    "kicker": "Proposta 6 de 7",
+    "sub": "Mentoria e início de carreira",
     "title": "Meu primeiro contrato de engenharia",
     "blocks": [
       {
         "key": "encontros",
         "kind": "proposta",
         "status": "proposta",
-        "text": "Realizar um encontro em Salvador e outro no interior, em parceria com universidades e empresas juniores."
+        "text": "Em Salvador e no interior, duplas de veteranos e recém-formados analisam uma vaga fictícia com a equipe jurídica."
       },
       {
         "key": "vaga",
         "kind": "proposta",
         "status": "proposta",
-        "text": "Analisar uma vaga fictícia com a equipe jurídica. O cargo combina com as atividades? Onde consultar o piso? Publicar as respostas em um guia no site, com acesso à filiação."
+        "text": "Depois da oficina, cada dupla se reencontra em 30 dias. As dúvidas mais frequentes viram um guia na biblioteca, sem identificar os participantes."
       }
     ],
     "links": [],
@@ -1015,9 +1218,9 @@ export const slides: Slide[] = [
   },
   {
     "id": "s21-pergunta-do-interior",
-    "n": 23,
+    "n": 28,
     "chapter": "c04",
-    "kicker": "Proposta 4 de 4",
+    "kicker": "Proposta 7 de 7",
     "sub": "Quintas da Engenharia",
     "title": "Uma pergunta do interior",
     "blocks": [
@@ -1025,7 +1228,7 @@ export const slides: Slide[] = [
         "key": "convite",
         "kind": "lede",
         "status": "proposta",
-        "text": "A cada dois meses, um associado de outra cidade abre a conversa. Um profissional de saneamento pode mostrar como sua equipe acompanha o abastecimento de água na estiagem."
+        "text": "A cada dois meses, um associado envia um áudio de até um minuto e uma foto de um desafio local, como o abastecimento de água durante a estiagem."
       },
       {
         "key": "perguntas",
@@ -1043,7 +1246,7 @@ export const slides: Slide[] = [
         "key": "retorno",
         "kind": "item",
         "label": "Retorno",
-        "text": "O trecho da resposta volta ao grupo e à pessoa que fez a pergunta."
+        "text": "O grupo recebe a resposta. O site reúne os relatos por município em um mapa da Bahia."
       }
     ],
     "links": [],
@@ -1056,7 +1259,7 @@ export const slides: Slide[] = [
   },
   {
     "id": "s16-depois-do-clique",
-    "n": 24,
+    "n": 29,
     "chapter": "c04",
     "kicker": "Indicadores",
     "sub": "Acompanhamento em 2027",
@@ -1065,14 +1268,14 @@ export const slides: Slide[] = [
       {
         "key": "pergunta",
         "kind": "pergunta",
-        "text": "Como descobrir se uma publicação levou alguém a procurar atendimento ou a se filiar ao sindicato?"
+        "text": "Quem assiste ao vídeo abre o artigo, participa da conversa ou procura o sindicato?"
       },
       {
         "key": "medir",
         "kind": "proposta",
         "label": "Como medir",
         "status": "proposta",
-        "text": "Usar um link por canal e registrar a origem dos pedidos na secretaria. Comparar, todo mês, cliques, atendimentos e novas filiações."
+        "text": "Usar links diferentes para cada canal. Cruzar acessos à biblioteca e inscrições nos encontros com os registros de atendimento e filiação da secretaria."
       }
     ],
     "links": [],
@@ -1089,28 +1292,46 @@ export const slides: Slide[] = [
     "kicker": "Decisão",
     "blocks": [
       {
-        "key": "0",
+        "key": "voto",
+        "kind": "item",
+        "label": "Personagem",
+        "text": "Associados que votaram"
+      },
+      {
+        "key": "serie",
+        "kind": "item",
+        "label": "Engenharia à vista",
+        "text": "Vídeos vistos até o fim"
+      },
+      {
+        "key": "biblioteca",
+        "kind": "item",
+        "label": "Biblioteca",
+        "text": "Leituras e artigos indicados"
+      },
+      {
+        "key": "aniversario",
         "kind": "item",
         "label": "90 anos",
-        "text": "Medir horas assistidas e compartilhamentos de cada história."
+        "text": "Horas assistidas por episódio"
       },
       {
-        "key": "1",
+        "key": "assembleia",
         "kind": "item",
         "label": "Assembleias",
-        "text": "Comparar a presença nas reuniões antes e depois dos lembretes."
+        "text": "Presença nas reuniões"
       },
       {
-        "key": "2",
+        "key": "contrato",
         "kind": "item",
         "label": "Primeiro contrato",
-        "text": "Contar participantes dos encontros e acessos ao guia de contratação."
+        "text": "Duplas que voltaram à mentoria"
       },
       {
-        "key": "3",
+        "key": "interior",
         "kind": "item",
         "label": "Pergunta do interior",
-        "text": "Acompanhar quantos municípios participam e quantas perguntas recebem resposta."
+        "text": "Municípios representados"
       }
     ],
     "tone": "claro",
@@ -1119,14 +1340,14 @@ export const slides: Slide[] = [
     ],
     "layout": "diagrama",
     "links": [],
-    "template": 0,
-    "n": 25,
+    "template": 31,
+    "n": 30,
     "chapter": "c04",
     "sub": "Escolha até três iniciativas"
   },
   {
     "id": "s22-o-que-a-diretoria-decide",
-    "n": 26,
+    "n": 31,
     "chapter": "c04",
     "kicker": "Decisões",
     "sub": "Cronograma sugerido",
@@ -1136,25 +1357,25 @@ export const slides: Slide[] = [
         "key": "jan",
         "kind": "item",
         "label": "Janeiro",
-        "value": "Equipe da campanha",
+        "value": "Definir os pilotos",
         "status": "decisao",
-        "text": "Se a campanha for escolhida, definir quem organiza o acervo, convida os entrevistados e valida cada episódio."
+        "text": "Escolher até três ações, indicar os responsáveis e combinar o que cada equipe vai medir."
       },
       {
         "key": "fev",
         "kind": "item",
         "label": "Fevereiro",
-        "value": "Parceiros e interior",
+        "value": "Testar com a base",
         "status": "decisao",
-        "text": "Se os encontros ou a série do interior forem escolhidos, confirmar parceiros e município de estreia."
+        "text": "Apresentar os pilotos a um grupo de associados. Se o personagem for escolhido como prioridade, abrir a votação para toda a base."
       },
       {
         "key": "mar",
         "kind": "item",
         "label": "Março",
-        "value": "Metas do trimestre",
+        "value": "Revisar os resultados",
         "status": "decisao",
-        "text": "Revisar horas assistidas, acessos aos serviços, presença nas assembleias e filiações por canal."
+        "text": "Ouvir quem participou e avaliar o que manter, ajustar ou ampliar no trimestre seguinte."
       },
       {
         "key": "fecho",

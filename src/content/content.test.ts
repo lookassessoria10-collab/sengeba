@@ -4,8 +4,8 @@ import { fold, search } from '../lib/search';
 import { parseHash, href } from '../lib/router';
 
 describe('fonte de conteúdo', () => {
-  it('tem 26 lâminas em quatro capítulos, numeradas em ordem', () => {
-    expect(slides).toHaveLength(26);
+  it('tem 31 lâminas em quatro capítulos, numeradas em ordem', () => {
+    expect(slides).toHaveLength(31);
     expect(chapters).toHaveLength(4);
     slides.forEach((s, i) => expect(s.n).toBe(i + 1));
     expect(new Set(slides.map((s) => s.chapter)).size).toBe(4);
@@ -13,9 +13,9 @@ describe('fonte de conteúdo', () => {
 
   it('usa ids estáveis e únicos', () => {
     const ids = slides.map((s) => s.id);
-    expect(new Set(ids).size).toBe(26);
+    expect(new Set(ids).size).toBe(31);
     expect(slides.slice(0,16).every(s => !s.status.includes('proposta'))).toBe(true);
-    expect(initiatives.map(i => i.slides)).toEqual([[19,20],[21],[22],[23]]);
+    expect(initiatives.map(i => i.slides)).toEqual([[19,20],[21],[22,23],[24,25],[26],[27],[28]]);
   });
 
   it('segue as regras editoriais (sem travessões, aspas decorativas ou emojis)', () => {
@@ -55,6 +55,16 @@ describe('fonte de conteúdo', () => {
     }
   });
 
+  it('separa as novas ações do balanço e inclui duas opções e dois artigos', () => {
+    for (const item of initiatives) for (const n of item.slides) {
+      expect(slides[n - 1].chapter).toBe('c04');
+      expect(slides[n - 1].status).toContain('proposta');
+    }
+    expect(slides[18].blocks.slice(1, 3).map(b => b.label)).toEqual(['A · Lia', 'B · Caio']);
+    expect(slides[22].links).toHaveLength(2);
+    expect(slides[29].blocks).toHaveLength(initiatives.length);
+  });
+
   it('tem seis vídeos no acervo', () => {
     expect(videos).toHaveLength(6);
   });
@@ -65,7 +75,7 @@ describe('percursos', () => {
     expect(percurso('redes', 8)).toEqual([2,3,4,5,6,7]);
     expect(percurso('entregas', 8)).toEqual([8,9,10,11,12]);
     expect(percurso('resultados', 8)).toEqual([13,14,15,16]);
-    expect(percurso('projetos-2027', 8)).toEqual([17,18,19,20,21,22,23,24,25,26]);
+    expect(percurso('projetos-2027', 8)).toEqual([17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]);
     expect(slides.filter(s => s.layout === 'abertura').map(s => s.title)).toEqual(chapters.map(ch => ch.title));
     for (const slide of slides.slice(1)) expect(slide.tone === 'escuro').toBe(slide.layout === 'abertura');
   });
@@ -85,6 +95,6 @@ describe('rotas e busca', () => {
     expect(search('politecnica').map((h) => h.slide.n)).toContain(7);
     expect(search('JURÍDICO').length).toBeGreaterThan(0);
     expect(search('zzqxw')).toHaveLength(0);
-    expect(search('')).toHaveLength(26);
+    expect(search('')).toHaveLength(31);
   });
 });

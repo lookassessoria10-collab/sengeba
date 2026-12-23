@@ -34,7 +34,7 @@ const EXPECTED = {
   'entregas/8': [8,9,10,11,12],
   'redes/8': [2,3,4,5,6,7],
   'resultados/8': [13,14,15,16],
-  'projetos-2027/8': [17,18,19,20,21,22,23,24,25,26],
+  'projetos-2027/8': [17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],
 };
 
 (async () => {
@@ -172,7 +172,7 @@ const EXPECTED = {
     check((await page.locator('.results-table tbody tr').count()) === 5, 'cinco comparações entre anos');
     await page.goto(base + '#s/05');
     check((await page.locator('.monthly strong').count()) === 11, 'gráfico com 11 meses');
-    await page.goto(base + '#s/26');
+    await page.goto(base + '#s/31');
     await page.click('.deck-nav a[href="#s/13"]');
     check((await hash(page)) === '#s/13', 'fim permite rever resultados');
 
@@ -190,9 +190,27 @@ const EXPECTED = {
     const t12 = await page.locator('.stage .slide').innerText();
     check(t12.includes('746') && t12.includes('1.020') && !/%/.test(t12), 'lâmina 07: 746 e 1.020 sem taxa de crescimento');
 
+    await page.goto(base + '#s/08');
+    await page.click('.context-action');
+    check(await hash(page) === '#s/19', 'capítulo de ações leva às novas propostas');
+    const options = page.locator('.stage .candidate');
+    check(await options.count() === 2, 'dois personagens na prévia');
+    await page.locator('.stage .portrait img').first().evaluate(img => img.decode());
+    await options.first().click();
+    check(await options.first().getAttribute('aria-pressed') === 'true', 'simula a escolha de Lia');
+    await options.last().click();
+    check(await options.first().getAttribute('aria-pressed') === 'false' && await options.last().getAttribute('aria-pressed') === 'true', 'altera a simulação para Caio');
+    await page.screenshot({path:path.join(OUT,'previa-voto.png')});
+    await page.reload();
+    await page.waitForSelector('.stage .candidate');
+    check(await page.locator('.stage .candidate[aria-pressed=true]').count() === 0, 'simulação descartada na recarga');
+    await page.goto(base + '#s/23');
+    check(await page.locator('.stage .paper a').count() === 2, 'duas publicações na biblioteca');
+    await page.screenshot({path:path.join(OUT,'acervo-artigos.png')});
+
     // Sumário e busca sem acento
     await page.goto(base + '#sumario');
-    check((await page.locator('.toc-list li').count()) === 26, 'sumário lista 26 lâminas');
+    check((await page.locator('.toc-list li').count()) === 31, 'sumário lista 31 lâminas');
     await page.fill('input[type="search"]', 'politecnica');
     const hits = await page.locator('.toc-list a .toc-n').allTextContents();
     check(hits.includes('07'), `busca ignora acentos (politecnica → ${hits})`);
@@ -202,7 +220,7 @@ const EXPECTED = {
     await page.fill('input[type="search"]', 'zzqxw');
     check(await page.locator('.toc-empty').isVisible(), 'estado vazio da busca');
     await page.click('.toc-empty button:has-text("Limpar busca")');
-    check((await page.locator('.toc-list li').count()) === 26, 'limpar busca restaura o sumário');
+    check((await page.locator('.toc-list li').count()) === 31, 'limpar busca restaura o sumário');
     await page.fill('input[type="search"]', 'ASSEMBLEIA');
     const hitsA = await page.locator('.toc-list a .toc-n').allTextContents();
     check(hitsA.includes('11'), 'busca sem diferenciar maiúsculas');
@@ -231,10 +249,10 @@ const EXPECTED = {
     check(await opts.nth(1).isDisabled(), 'no máximo três iniciativas');
     await page.locator('.prio-order button[aria-label^="Subir"]').nth(2).click();
     const order = await page.locator('.prio-order-t').allTextContents();
-    check(order[1] === 'Uma pergunta do interior', `ordenar a seleção (${order.join(' | ')})`);
+    check(order[1] === '90 anos em nove histórias', `ordenar a seleção (${order.join(' | ')})`);
     await page.click('button:has-text("Copiar resumo")');
     const clip = await page.evaluate(() => navigator.clipboard.readText());
-    check(clip.includes('1. 90 anos em nove histórias') && clip.includes('Próximos passos'), 'resumo copiado com próximos passos');
+    check(clip.includes('1. Personagem do SENGE-BA') && clip.includes('Biblioteca de Engenharia') && clip.includes('Próximos passos'), 'resumo copiado com próximos passos');
     check(!/aprovad|votação coletiva|enviad/i.test(clip), 'resumo não indica aprovação, votação ou envio');
     await page.reload();
     check((await page.locator('.prio-order li').count()) === 3, 'seleção salva no navegador');
@@ -277,7 +295,7 @@ const EXPECTED = {
     await page.goto(base);
     check(await noHScroll(page), 'início sem rolagem horizontal');
     await page.screenshot({ path: path.join(OUT, 'inicio-1280.png') });
-    for (const n of Array.from({length:26}, (_,i)=>String(i+1).padStart(2,'0'))) {
+    for (const n of Array.from({length:31}, (_,i)=>String(i+1).padStart(2,'0'))) {
       await page.goto(base + '#s/' + n);
       await page.waitForSelector(`.stage .slide[data-slide="${Number(n)}"]`);
       const box = await page.locator('.stage-inner').boundingBox();
@@ -285,7 +303,7 @@ const EXPECTED = {
       const ctrls = await page.locator('.deck-bottom').boundingBox();
       check(ctrls.y + ctrls.height <= 720, `controles visíveis na lâmina ${n}`);
     }
-    await page.screenshot({ path: path.join(OUT, 'lamina26-1280.png') });
+    await page.screenshot({ path: path.join(OUT, 'lamina31-1280.png') });
     await page.keyboard.press('Tab');
     const focusVisible = await page.evaluate(() => {
       const el = document.activeElement;
@@ -304,6 +322,11 @@ const EXPECTED = {
     await page.goto(base);
     check(await noHScroll(page), 'início sem rolagem horizontal');
     await page.screenshot({ path: path.join(OUT, 'inicio-390.png'), fullPage: true });
+    await page.goto(base + '#s/19');
+    await page.locator('.deck-reading .candidate').first().click();
+    check(await page.locator('.stage .candidate').first().getAttribute('aria-pressed') === 'true', 'prévia sincronizada no celular');
+    check(await noHScroll(page), 'personagens sem rolagem horizontal no celular');
+    await page.screenshot({path:path.join(OUT,'voto-mobile.png'),fullPage:true});
     await page.goto(base + '#s/11');
     await page.waitForSelector('.stage .slide[data-slide="11"]');
     check(await noHScroll(page), 'apresentação sem rolagem horizontal');
@@ -322,7 +345,7 @@ const EXPECTED = {
     check((await hash(page)) === '#s/12', 'deslizar avança para a lâmina 12');
     await page.click('.deck-tools a:has-text("Leitura")');
     check((await hash(page)) === '#leitura/12', 'alternar para leitura vertical');
-    check((await page.locator('.reading-slide').count()) === 26, 'leitura com as 26 lâminas em texto');
+    check((await page.locator('.reading-slide').count()) === 31, 'leitura com as 31 lâminas em texto');
     await page.screenshot({ path: path.join(OUT, 'leitura-390.png') });
     for (const h of ['#guia', '#sumario', '#acervo', '#prioridades']) {
       await page.goto(base + h);

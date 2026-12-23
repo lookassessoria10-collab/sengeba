@@ -172,6 +172,7 @@ export function Presentation(props: Props) {
           <span className="deck-chapter-t">{n === 1 ? 'Balanço da comunicação' : chapter.title}</span>
         </p>
         <div className="deck-tools">
+          {slide.chapter === 'c02' && <a className="context-action" href="#s/19">Novas ações de 2027</a>}
           {slide.kicker === 'YouTube' && <a className="context-action" href="#acervo">Acervo</a>}
           {slide.id === 'prioridades' && <a className="context-action" href="#prioridades">Escolher</a>}
           <button type="button" className="tool" onClick={openToc} aria-keyshortcuts="S" title="Sumário (S)">

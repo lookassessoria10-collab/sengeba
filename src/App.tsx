@@ -1,3 +1,4 @@
+import { PreviewProvider } from './slides/Ideas';
 import { useEffect, useRef } from 'react';
 import { getInterest, getSlide, pad } from './content';
 import { useRoute } from './lib/router';
@@ -96,7 +97,7 @@ export function App() {
           Pular para o conteúdo
         </a>
       )}
-      {view}
+      <PreviewProvider>{view}</PreviewProvider>
     </>
   );
 }

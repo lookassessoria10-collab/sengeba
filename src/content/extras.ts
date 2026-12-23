@@ -18,24 +18,56 @@ export const youtubeEmbed = (id: string) => `https://www.youtube-nocookie.com/em
 /** Iniciativas que podem ser destacadas em Prioridades de 2027. */
 export const initiatives: Initiative[] = [
   {
-    "id": "noventa-anos",
-    "title": "90 anos em nove histórias",
+    "id": "personagem",
+    "title": "Personagem do SENGE-BA",
     "status": "proposta",
     "slides": [
       19,
       20
     ],
+    "summary": "Os associados conhecem Lia e Caio e escolhem um dos dois em votação.",
+    "nextStep": "Produzir os vídeos de apresentação e definir como validar um voto por associado."
+  },
+  {
+    "id": "serie-ia",
+    "title": "Engenharia à vista",
+    "status": "proposta",
+    "slides": [
+      21
+    ],
+    "summary": "Vídeos mensais com cenas criadas por IA e explicações de profissionais da Bahia.",
+    "nextStep": "Convidar um especialista em drenagem e validar a primeira cena."
+  },
+  {
+    "id": "biblioteca",
+    "title": "Biblioteca de Engenharia da Bahia",
+    "status": "proposta",
+    "slides": [
+      22,
+      23
+    ],
+    "summary": "Artigos com resumo e aplicação prática, indicações dos associados e um clube de leitura.",
+    "nextStep": "Montar a comissão técnica e preparar a coleção sobre drenagem."
+  },
+  {
+    "id": "noventa-anos",
+    "title": "90 anos em nove histórias",
+    "status": "proposta",
+    "slides": [
+      24,
+      25
+    ],
     "summary": "Uma história por mês, de janeiro a setembro, com encontro entre gerações e linha do tempo no aniversário.",
-    "nextStep": "Janeiro: indicar quem cuida do acervo e valida os episódios; escolher a primeira dupla de entrevistados."
+    "nextStep": "Indicar quem cuida do acervo e escolher a primeira dupla de entrevistados."
   },
   {
     "id": "assembleias",
     "title": "Assembleias com lembrete e resumo",
     "status": "proposta",
     "slides": [
-      21
+      26
     ],
-    "summary": "Usar o intervalo entre convocação e reunião para lembrete e perguntas; publicar depois um resumo validado pela diretoria.",
+    "summary": "Enviar lembretes antes da assembleia e publicar um resumo em texto e áudio depois da reunião.",
     "nextStep": "Definir quem valida o resumo das decisões e a próxima data após cada assembleia."
   },
   {
@@ -43,20 +75,20 @@ export const initiatives: Initiative[] = [
     "title": "Meu primeiro contrato de engenharia",
     "status": "proposta",
     "slides": [
-      22
+      27
     ],
-    "summary": "Dois encontros com universidades e empresas juniores, em Salvador e no interior, e um guia no site junto ao caminho para a filiação.",
-    "nextStep": "Fevereiro: selecionar as instituições parceiras."
+    "summary": "Oficinas em Salvador e no interior, com mentoria em dupla e um guia para a biblioteca.",
+    "nextStep": "Selecionar instituições parceiras e convidar mentores."
   },
   {
     "id": "pergunta-do-interior",
     "title": "Uma pergunta do interior",
     "status": "proposta",
     "slides": [
-      23
+      28
     ],
-    "summary": "A cada dois meses, um associado de outra cidade abre a conversa e a diretoria responde à pergunta mais votada nas Quintas da Engenharia.",
-    "nextStep": "Fevereiro: escolher o município que abre a série do interior."
+    "summary": "Reunir relatos em áudio no mapa da Bahia e levar a pergunta mais votada às Quintas da Engenharia.",
+    "nextStep": "Escolher o município de estreia e convidar um associado para gravar o primeiro relato."
   }
 ];
 

@@ -93,7 +93,7 @@ export function Priorities() {
           seleção fica salva apenas neste navegador.
         </p>
         <p className="page-lede page-lede--small">
-          As <a href="#s/18">ações já previstas</a> ficam fora desta escolha. <a href="#s/19">Ver as propostas na apresentação integral</a>.
+          Esta seleção é da diretoria. A votação do personagem será dos associados. A <a href="#s/18">agenda já prevista</a> fica fora desta escolha. <a href="#s/19">Ver as propostas na apresentação integral</a>.
         </p>
         <a className="btn" href={`#s/${TOTAL}`}>Continuar para as decisões</a>
       </header>
