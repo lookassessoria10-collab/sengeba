@@ -1159,12 +1159,12 @@
 .chapter-copy p { text-wrap:balance; }
 
 /* Propostas para 2027 */
-.slide.tone-claro .slide-body > :is(.casting,.episode,.collection,.decisions) {
+.slide.tone-claro .slide-body > :is(.casting,.decisions) {
   inset:6.45em 0 5.75em; padding:0; justify-content:space-between;
 }
 .casting-theme, .vote-note { color:var(--body); font-size:1.42em; line-height:1.35; }
 .casting-theme strong, .vote-note strong { color:var(--ink); margin-right:.65em; }
-.pairing, .scene-list, .paper-shelf { display:grid; grid-template-columns:1fr 1fr; gap:1.6em; }
+.pairing { display:grid; grid-template-columns:1fr 1fr; gap:1.6em; }
 .candidate { display:grid; grid-template-columns:45% 55%; align-items:stretch; background:var(--branco);
   color:var(--tinta); border:1px solid var(--linha); padding:0; text-align:left; font:inherit; }
 button.candidate { cursor:pointer; }
@@ -1188,18 +1188,6 @@ button.candidate:hover, button.candidate:focus-visible {outline:2px solid var(--
   .casting-text .choice-hint {font-size:.92rem;}
   .casting-text :is(.vote-note,.casting-theme) {font-size:1rem;}
 }
-.episode-lead {font-size:1.74em; color:var(--body); max-width:36em;}
-.scene-list {grid-template-columns:repeat(3,1fr);gap:2.4em;}
-.scene-list li {border-top:.17em solid var(--ink);padding-top:1.4em;}
-.scene-list li > span, .paper > span:first-of-type {color:var(--accent);font:1.08em var(--mono);}
-.scene-list strong, .paper strong {display:block;font-size:2em;line-height:1.1;letter-spacing:-.035em;}
-.scene-list strong {margin:.68em 0;}
-.scene-list p, .paper p {font-size:1.5em;line-height:1.32;color:var(--body);}
-.paper {background:var(--branco);border-left:.38em solid var(--ink);padding:1.8em 2em;display:flex;flex-direction:column;gap:1.15em;}
-.paper:nth-child(2) {border-color:var(--accent);}
-.paper .open-paper {font-size:1.38em; color:var(--ink);font-weight:700;margin-top:auto;}
-.paper .open-paper a {text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--accent);}
-.collection .result-note strong {color:var(--ink);}
 .decisions .results-table {text-align:left;font-size:1.47em;}
 .decisions .results-table tr > * {padding:.55em .72em;}
 .decisions .results-table th:first-child {width:41%;}

@@ -1,0 +1,237 @@
+/* Estudos de peças para 2027. As medidas em em seguem a escala da lâmina. */
+.slide.tone-claro .slide-body > .samples {
+  inset:6.45em 0 5.75em;
+  padding:0;
+  justify-content:space-between;
+}
+.samples :is(figure, p, ol) {margin:0;}
+.samples ol {list-style:none;padding:0;}
+.samples {line-height:1.28; color:var(--tinta);}
+.samples .caption-line {
+  font-size:1.35em;
+  color:var(--cinza);
+  border-top:1px solid var(--linha);
+  padding-top:.72em;
+}
+.caption-line strong {color:var(--tinta);margin-right:.5em;}
+.samples .print-mark {width:5.2em;height:auto;object-fit:contain;}
+.sample-header {display:flex;align-items:center;justify-content:space-between;}
+.sample-header > span {font:500 .95em var(--mono);letter-spacing:.055em;}
+.engraving {display:block;position:relative;overflow:hidden;}
+.engraving img {position:absolute;max-width:none;width:202%;height:auto;}
+.quadrant-0 img, .quadrant-2 img {left:-.5%;}
+.quadrant-1 img, .quadrant-3 img {right:-.5%;}
+.quadrant-0 img, .quadrant-1 img {top:50%;transform:translateY(-25%);}
+.quadrant-2 img, .quadrant-3 img {top:50%;transform:translateY(-75%);}
+
+/* Capas de campanha no formato 4:5. */
+.post-examples {display:flex;gap:2.4em;justify-content:center;}
+.post-examples figure {width:19em;}
+.post-art {
+  display:flex;flex-direction:column;justify-content:space-between;
+  color:var(--creme);background:var(--marinho);aspect-ratio:4/5;
+}
+.post-examples figure:nth-child(2) .post-art {background:var(--vermelho-fundo);}
+.post-examples figure:last-child .post-art {background:var(--noite);}
+.post-art .sample-header {padding:1.25em 1.35em 0;}
+.post-art strong {
+  padding:0 .68em;font-size:1.96em;letter-spacing:-.036em;
+  line-height:1.04;text-wrap:balance;
+}
+.post-picture {width:100%;height:50%;object-fit:cover;object-position:50% 52%;}
+.post-examples figure:nth-child(2) .post-picture {object-position:50% 44%;}
+.post-examples figcaption {font-weight:620;font-size:1.2em;margin-top:.78em;}
+.post-examples figcaption span {display:block;font:500 .76em var(--mono);color:var(--vermelho);text-transform:uppercase;margin-bottom:.24em;}
+
+/* Capa vertical de Reel e roteiro cronometrado. */
+.reel-layout {display:grid;grid-template-columns:15.5em 1fr;gap:3.5em;}
+.sample-reel {
+  aspect-ratio:9/16;position:relative;isolation:isolate;background:var(--noite);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:1.5em 1.2em 2.55em;color:var(--branco);
+}
+.sample-reel .engraving {position:absolute;inset:0;z-index:-2;}
+.sample-reel .engraving img {height:202%;width:auto;left:-39%;}
+.sample-reel::before {content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(4,16,42,.84),transparent 25%,transparent 37%,#06173bee 68%,var(--noite));}
+.reel-caption > span {font:500 .88em var(--mono);text-transform:uppercase;letter-spacing:.025em;}
+.reel-caption strong {display:block;font-size:2.1em;line-height:1.04;letter-spacing:-.032em;margin:.4em 0 0;text-wrap:balance;}
+.reel-caption::before {content:'';display:block;width:2.6em;height:.22em;background:var(--coral);margin-bottom:.72em;}
+.reel-script {display:flex;flex-direction:column;justify-content:space-between;}
+.reel-script > p:first-child {font-size:1.64em;font-weight:510;letter-spacing:-.015em;}
+.reel-script ol {display:grid;gap:1.22em;}
+.reel-script li {display:grid;grid-template-columns:8.6em 1fr;align-items:baseline;}
+.reel-script li > span {font:500 1.09em var(--mono);color:var(--vermelho);}
+.reel-script li > p {color:var(--cinza);font-size:1.39em;}
+.reel-script li strong {display:block;color:var(--tinta);margin-bottom:.15em;}
+.reel-script > p:last-child {border-top:1px solid var(--linha);padding-top:.85em;color:var(--cinza);font-size:1.2em;}
+
+/* Coleções da biblioteca. */
+.library-intro {font-size:1.31em;color:var(--cinza);}
+.bookcase {display:flex;align-items:stretch;justify-content:space-between;}
+.edition {
+  display:block;width:16.3em;background:var(--marinho);color:var(--creme);position:relative;
+  box-shadow:.09em .11em 0 #e7dfd0, .16em .22em 0 #b7afa1, .27em .42em .55em #10203d22;
+}
+.edition-1 {background:#a72317;}
+.edition-2 {background:#143e62;}
+.edition-3 {background:var(--noite);}
+.edition::after {content:'';position:absolute;inset:0 auto 0 0;width:.9em;pointer-events:none;
+  background:linear-gradient(90deg,#0003,#fff1 35%,#0002 51%,#0001 60%,transparent);}
+.edition .sample-header {padding:.8em 1.05em .8em 1.35em;}
+.edition .print-mark {width:4.6em;}
+.edition .sample-header > span {font-size:1.04em;}
+.edition .engraving {width:100%;height:9.85em;}
+.edition .edition-title {display:block;padding:.9em 1.05em 1.04em 1.26em;}
+.edition .edition-title > span {display:block;font:400 .79em var(--mono);letter-spacing:.015em;}
+.edition .edition-title strong {display:block;max-width:5em;font-size:2.03em;font-weight:650;line-height:1;letter-spacing:-.035em;margin-top:.35em;text-wrap:balance;}
+.paper-shelf {display:grid;grid-template-columns:1fr 1fr;gap:2.9em;}
+.paper a {display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;}
+.paper-image {position:relative;display:block;margin-bottom:1.1em;}
+.paper-image .engraving {height:9.3em;}
+.paper-image .quadrant-0 img {top:10%;}
+.paper-image > span:last-child {position:absolute;top:0;left:0;font:500 .92em var(--mono);letter-spacing:.08em;
+  color:var(--creme);background:var(--marinho);text-transform:uppercase;padding:.53em 1em;}
+.paper:nth-child(2) .paper-image > span:last-child {background:var(--vermelho-fundo);}
+.paper strong {font-size:2.02em;line-height:1.06;letter-spacing:-.032em;}
+.paper-author {font-size:1.15em;font-weight:580;color:var(--vermelho);margin:.45em 0 .65em;}
+.paper-copy {font-size:1.36em;color:var(--cinza);margin-bottom:.8em;}
+.open-paper {margin-top:auto;align-self:flex-start;border-bottom:.095em solid var(--vermelho);font-size:1.24em;font-weight:700;}
+.paper .open-paper > span {color:var(--vermelho);margin-left:.25em;}
+.slide-frame--screen .paper a:hover, .slide-frame--screen .paper a:focus-visible {text-decoration:none;}
+.paper a:hover .open-paper {color:var(--vermelho);}
+
+/* Prévia de capa para o YouTube. */
+.premiere {display:grid;grid-template-columns:39em 1fr;align-items:center;gap:3em;}
+.premiere figure {
+  position:relative;aspect-ratio:16/9;background:var(--noite);color:var(--creme);isolation:isolate;
+  display:flex;flex-direction:column;justify-content:space-between;padding:1.8em 2.1em;
+}
+.premiere-bg {position:absolute;right:0;top:0;height:100%;width:54%;object-fit:cover;z-index:-1;}
+.premiere figcaption {font-size:2.1em;line-height:.97;letter-spacing:-.045em;font-weight:650;}
+.premiere figcaption strong {display:block;font-size:4.9em;line-height:.95;letter-spacing:-.065em;color:var(--coral);margin-left:-.05em;}
+.premiere p {font-size:1.56em;color:var(--cinza);}
+.premiere .anniversary-date {font-weight:650;color:var(--tinta);margin:0 0 1.1em;font-size:1.7em;letter-spacing:-.025em;}
+
+/* Simulação de mensagens. */
+.sample-thread {width:94%;align-self:center;overflow:hidden;border-radius:.85em;background:#eae6de;}
+.thread-head {background:var(--marinho);color:var(--creme);padding:1.1em 2em;display:flex;gap:1.65em;align-items:center;}
+.thread-head strong {font-size:1.35em;}
+.thread-head span {margin-left:auto;font:500 1em var(--mono);text-transform:uppercase;letter-spacing:.08em;}
+.bulletins {display:flex;flex-direction:column;padding:1em 1.75em;gap:.8em;}
+.bulletins div {width:85%;background:white;border-radius:0 .85em .85em .85em;padding:.85em 1.5em;}
+.bulletins div + div {align-self:flex-end;background:#deefdc;border-radius:.85em 0 .85em .85em;}
+.bulletins strong {display:block;font-size:1.1em;color:var(--vermelho);margin-bottom:.25em;}
+.bulletins p {font-size:1.26em;line-height:1.27;}
+.bulletins span {font-weight:650;display:block;color:#146552;margin-top:.46em;font-size:1.13em;}
+
+/* Exemplo de relato enviado pelo associado. */
+.local-story {display:grid;grid-template-columns:31em 1fr;gap:3.7em;}
+.local-story figure {background:var(--marinho);color:var(--creme);}
+.local-story .engraving {height:14em;}
+.local-story .engraving img {top:107%;}
+.local-story figcaption {padding:1.5em 1.9em;}
+.local-story figcaption > span {font:500 1em var(--mono);text-transform:uppercase;letter-spacing:.04em;}
+.local-story figcaption strong {display:block;font-size:2.08em;line-height:1.04;letter-spacing:-.028em;margin:.5em 0 0;}
+.sample-audio {display:flex;gap:1.3em;align-items:center;margin-top:1.3em;}
+.sample-audio span {font:400 1.12em var(--mono);}
+.sound-bars {display:flex;flex:1;height:2.1em;align-items:center;justify-content:space-between;}
+.sound-bars i {width:.24em;border-radius:1em;background:var(--coral);}
+.story-steps {display:flex;flex-direction:column;justify-content:space-evenly;gap:1em;}
+.story-steps strong {display:block;font-size:1.78em;font-weight:650;letter-spacing:-.032em;}
+.story-steps p {font-size:1.47em;color:var(--cinza);margin-top:.38em;}
+
+/* Leitura vertical, inclusive na versão abaixo do palco em telas pequenas. */
+.samples-reading {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:1.25rem;
+  min-width:0;
+  container-type:inline-size;
+}
+.samples-reading .post-examples {
+  flex-wrap:wrap;
+  align-items:flex-start;
+  justify-content:flex-start;
+  font-size:min(1.55cqw,1rem);
+}
+.samples-reading .bookcase {display:grid;grid-template-columns:repeat(4,1fr);gap:1.5em;font-size:min(1.4cqw,.84rem);}
+.samples-reading .bookcase .edition {width:auto;}
+.samples-reading .reel-layout,.samples-reading .premiere,.samples-reading .local-story {
+  font-size:min(1.5cqw,.95rem);
+  align-items:center;
+  grid-template-columns:36% 1fr;
+  gap:2em;
+}
+.samples-reading .sample-reel {width:16em;justify-self:center;font-size:1.32em;}
+.samples-reading .reel-script,.samples-reading .story-steps {gap:1rem;}
+.samples-reading .reel-script li {display:block;}
+.samples-reading .reel-script strong {margin-top:.24em;}
+.samples-reading .reel-script li > span {font-size:.92rem;}
+.samples-reading :is(.reel-script > p:first-child,.story-steps strong) {font-size:1.15rem;}
+.samples-reading :is(.library-intro,.caption-line,.story-steps p,.reel-script li p,.reel-script > p:last-child,.premiere p) {
+  font-size:1.03rem;line-height:1.45;
+}
+.samples-reading .paper-shelf {gap:1.4rem;font-size:.8rem;}
+.samples-reading .paper strong {font-size:1.4rem;}
+.samples-reading .paper-image .engraving {height:13cqw;}
+.samples-reading .paper a:focus-visible {outline:3px solid var(--vermelho);}
+.samples-reading .premiere {grid-template-columns:50% 1fr;}
+.samples-reading .premiere figure {font-size:.83em;}
+.samples-reading .local-story {grid-template-columns:46% 1fr;}
+.samples-reading .sample-thread {width:100%;font-size:.8rem;}
+@container (max-width:640px) {
+  .samples-reading .post-examples {justify-content:center;font-size:min(5cqw,.96rem);gap:1.55rem;}
+  .samples-reading .post-examples figcaption {font-size:1.08rem;}
+  .samples-reading .bookcase {grid-template-columns:repeat(2,1fr);font-size:2.72cqw;gap:2.1em 1.65em;}
+  .samples-reading .edition .edition-title > span {font-size:.9em;}
+  .samples-reading .paper-shelf,.samples-reading .local-story,.samples-reading .reel-layout,.samples-reading .premiere {grid-template-columns:minmax(0,1fr);gap:1.5rem;}
+  .samples-reading .paper-image .engraving {height:29cqw;}
+  .samples-reading .sample-reel {font-size:min(5.75cqw,1rem);}
+  .samples-reading .premiere figure {font-size:2.56cqw;}
+  .samples-reading .local-story figure {font-size:3.22cqw;}
+  .samples-reading .thread-head {padding:.9rem;gap:.8rem;}
+  .samples-reading .thread-head strong {font-size:1rem;}
+  .samples-reading .thread-head span {font-size:.7rem;}
+  .samples-reading .thread-head .print-mark {width:4em;}
+  .samples-reading .bulletins {padding:.85rem;}
+  .samples-reading .bulletins div {width:94%;padding:.95rem;}
+}
+
+/* A capa abre uma ficha local. Os links das duas leituras levam à publicação original. */
+.deck .slide .paper a {text-decoration:none;color:var(--tinta);}
+.shelf-intro {display:flex;justify-content:space-between;align-items:baseline;gap:1em;}
+.shelf-intro > span {color:var(--vermelho);font-size:1.07em;font-weight:650;}
+.samples-reading .shelf-intro {display:grid;gap:.4rem;}
+.samples-reading .shelf-intro > span {font-size:.94rem;}
+.edition-trigger {cursor:zoom-in;display:flex;flex-direction:column;border:0;padding:0;background:none;text-align:left;line-height:1.28;}
+.edition-trigger .edition {flex:1;}
+.samples-reading .edition-trigger .edition {width:100%;}
+.edition-trigger:hover .edition, .edition-trigger:focus-visible .edition {outline:.15em solid var(--vermelho);outline-offset:.22em;}
+.edition-dialog {
+  font:400 1rem/1.28 var(--sans);color:var(--tinta);background:var(--creme);
+  width:min(92vw,54rem);max-width:none;max-height:92dvh;
+  padding:0;border:0;border-radius:.55rem;overscroll-behavior:contain;
+}
+.edition-dialog::backdrop {background:rgba(4,14,37,.85);}
+body:has(.edition-dialog[open]) {overflow:hidden;}
+.gallery {display:grid;padding:1.3rem 2rem;gap:1.5rem;}
+.gallery-top,.gallery-nav {display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
+.gallery button {cursor:pointer;font-size:.96rem;border:1px solid var(--linha-forte);background:transparent;padding:.62em 1em;font-weight:620;border-radius:2em;}
+.gallery button:hover, .gallery button:focus-visible {background:var(--marinho);color:white;}
+.gallery-top > span,.gallery-description > span {font:500 .88rem var(--mono);text-transform:uppercase;letter-spacing:.05em;}
+.gallery-feature {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2.2rem;}
+.gallery-feature .edition {font-size:min(1.36rem,2.43vw,2.79dvh);}
+.gallery-description > span {color:var(--vermelho);}
+.gallery-description strong {display:block;font-size:clamp(1.45rem,3vw,2.3rem);letter-spacing:-.038em;line-height:1.12;margin:.65rem 0 1rem;}
+.gallery-description p {font-size:1.08rem;line-height:1.45;color:var(--cinza);}
+.gallery .gallery-description a {color:var(--tinta);display:inline-block;font-weight:650;margin-top:1rem;text-decoration:underline;text-underline-offset:.26em;}
+@media(max-width:680px) {
+  .gallery {padding:1rem;gap:1rem;}
+  .gallery-feature {grid-template-columns:1fr;gap:1.5rem;}
+  .gallery-feature .edition {justify-self:center;font-size:min(3.9vw,1.8dvh);}
+  .gallery-description strong {margin:.45rem 0;font-size:1.38rem;}
+  .gallery-description p {font-size:1rem;}
+  .gallery button {font-size:.83rem;padding:.68em .84em;}
+  .gallery-top > span {font-size:.74rem;}
+}

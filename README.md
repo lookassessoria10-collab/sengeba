@@ -52,5 +52,6 @@ Ou importe o repositório no painel da Vercel com o preset Vite.
 - Marca: `public/marca/senge-ba-branca.png` e `senge-ba-cor.png`, recortadas das versões oficiais fornecidas, sem alterar proporções.
 - Look Assessoria: `public/marca/look-branca.png` foi recortada da capa de referência em baixa resolução. Troque pelo arquivo oficial (SVG ou PNG grande) com o mesmo nome.
 - Ilustrações: `public/ilustracoes/*.jpg`, recortadas das lâminas de referência (01, 04, 06, 09, 12, 18 e 20). São ilustrações, não fotos de associados nem telas históricas. Cada lâmina indica a imagem, o lado e a largura em `image` dentro de `slides.ts`.
+- As prévias das campanhas, das coleções e das demais peças de 2027 ficam em `src/slides/Previews.tsx` e `src/styles/previews.css`. As quatro artes de capa dividem o arquivo `public/ilustracoes/colecoes.jpg`. As capas são simulações editoriais e as fichas na lâmina 23 levam aos artigos originais.
 - Na lâmina 19, a escolha entre Lia e Caio é uma simulação local. Nenhum voto é enviado ou armazenado. A votação oficial e a biblioteca são propostas para 2027. A ilustração dos dois personagens é um estudo criado com IA.
 - Miniaturas do acervo vêm de `i.ytimg.com`; se não carregarem, aparece a alternativa tipográfica.

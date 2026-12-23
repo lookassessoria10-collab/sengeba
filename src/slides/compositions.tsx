@@ -1,4 +1,5 @@
-import { Characters, Episode, Collection, Decisions } from './Ideas';
+import { Preview } from './Previews';
+import { Characters, Decisions } from './Ideas';
 import type { ReactNode } from 'react';
 import type { Slide } from '../content';
 import { getChapter } from '../content';
@@ -54,30 +55,6 @@ const S02: C = ({ slide }) => {
       <p className="inline-proposal">
         <span className="ip-label">{p.label}</span> {p.text}
       </p>
-    </div>
-  );
-};
-
-function Stat({ value, label, text, accent }: { value?: string; label?: string; text: string; accent?: boolean }) {
-  return (
-    <div className="stat">
-      <p className={`stat-n${accent ? ' is-accent' : ''}`}>{value}</p>
-      <p className="stat-l">{label}</p>
-      <p className="stat-t">{text}</p>
-    </div>
-  );
-}
-
-const S03: C = ({ slide }) => {
-  const a = block(slide, 'pedidos');
-  const b = block(slide, 'publicacoes');
-  return (
-    <div className="l-03">
-      <Title slide={slide} />
-      <div className="duo">
-        <Stat value={a.value} label={a.label} text={a.text} accent />
-        <Stat value={b.value} label={b.label} text={b.text} />
-      </div>
     </div>
   );
 };
@@ -348,26 +325,6 @@ const S16: C = ({ slide }) => {
   );
 };
 
-const S17: C = ({ slide }) => (
-  <div className="l-17">
-    <div className="ninety">
-      <p className="ninety-n" aria-hidden="true">
-        90
-      </p>
-      <p className="ninety-d">
-        <RichText text={block(slide, 'data').text} />
-      </p>
-    </div>
-    <div className="l-17-text">
-      <Title slide={slide} />
-      <p className="lede">{block(slide, 'ritmo').text}</p>
-    </div>
-    <div className="l-17-close">
-      <p>{block(slide, 'aniversario').text}</p>
-    </div>
-  </div>
-);
-
 const S18: C = ({ slide }) => (
   <div className="l-18 split-text">
     <Title slide={slide} />
@@ -407,27 +364,6 @@ const S20: C = ({ slide }) => (
     <Title slide={slide} />
     <p className="lede">{block(slide, 'encontros').text}</p>
     <p className="body">{block(slide, 'vaga').text}</p>
-  </div>
-);
-
-const S21: C = ({ slide }) => (
-  <div className="l-21">
-    <Title slide={slide} />
-    <p className="lede">{block(slide, 'convite').text}</p>
-    <ol className="trio trio--steps">
-      {['perguntas', 'resposta', 'retorno'].map((k, i) => {
-        const b = block(slide, k);
-        return (
-          <li key={k}>
-            <p className="trio-heading">
-              <span className="trio-n">{String(i + 1).padStart(2, '0')}</span>
-              {b.label}
-            </p>
-            <p>{b.text}</p>
-          </li>
-        );
-      })}
-    </ol>
   </div>
 );
 
@@ -507,7 +443,8 @@ const ChapterCover: C = ({ slide }) => (
 );
 
 export const compositions: Record<number, C> = {
-  27: ChapterCover, 28: Characters, 29: Episode, 30: Collection, 31: Decisions,
+  27: ChapterCover, 28: Characters, 29: Preview, 30: Preview, 31: Decisions,
+  32: Preview, 33: Preview, 34: Preview, 35: Preview,
   23: Metrics, 24: ResultsTable, 25: Monthly, 26: ResultsTable,
   0: ({ slide }) => (
     <div className="brief">
@@ -520,6 +457,6 @@ export const compositions: Record<number, C> = {
       ))}
     </div>
   ),
-  1: S01, 2: S02, 3: S03, 4: S04, 5: S05, 6: S06, 7: S07, 8: S08, 9: S09, 10: S10, 11: S11,
-  12: S12, 13: S13, 14: S14, 15: S15, 16: S16, 17: S17, 18: S18, 19: S19, 20: S20, 21: S21, 22: S22,
+  1: S01, 2: S02, 4: S04, 5: S05, 6: S06, 7: S07, 8: S08, 9: S09, 10: S10, 11: S11,
+  12: S12, 13: S13, 14: S14, 15: S15, 16: S16, 17: Preview, 18: S18, 19: S19, 20: S20, 22: S22,
 };

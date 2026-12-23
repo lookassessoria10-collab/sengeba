@@ -89,6 +89,9 @@ export function Presentation(props: Props) {
     return () => document.removeEventListener('fullscreenchange', on);
   }, []);
 
+  // A leitura de uma prévia longa no celular não deve esconder o palco seguinte.
+  useEffect(() => { window.scrollTo(0, 0); }, [n]);
+
   // Guarda o ponto de retomada.
   useEffect(() => {
     if (done) return;
@@ -306,7 +309,7 @@ export function Presentation(props: Props) {
             Anterior
           </button>
           {props.kind === 'full' && n === TOTAL ? (
-            <a className="btn btn--primary" href="#s/13">Ver resultados</a>
+            <a className="btn btn--primary" href="#s/12">Ver resultados</a>
           ) : (
           <button type="button" className="btn btn--primary" onClick={next} disabled={!hasNext}>
             {props.kind === 'percurso' && index === seq.length - 1 ? 'Concluir percurso' : 'Próxima'}

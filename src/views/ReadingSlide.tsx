@@ -1,3 +1,4 @@
+import { hasPreview, Preview } from '../slides/Previews';
 import { Characters } from '../slides/Ideas';
 import { getChapter, pad, statusLabel } from '../content';
 import type { Slide } from '../content';
@@ -29,7 +30,8 @@ export function ReadingSlide({ slide, headingLevel = 2 }: { slide: Slide; headin
           </div>)}
         {slide.id === 's12-video-de-2024' && <a href="#acervo">Ver acervo</a>}
         {slide.id === 'prioridades' && <a href="#prioridades">Selecionar prioridades</a>}
-        {slide.id === 'personagem' ? <Characters slide={slide} reading /> : slide.blocks.map((b) => (
+        {slide.id === 'personagem' ? <Characters slide={slide} reading /> :
+         hasPreview(slide) ? <Preview slide={slide} reading /> : slide.blocks.map((b) => (
           <div key={b.key} className={`rb rb--${b.kind}`}>
             
             {b.label && b.kind !== 'lede' && (

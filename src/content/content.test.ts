@@ -14,7 +14,7 @@ describe('fonte de conteúdo', () => {
   it('usa ids estáveis e únicos', () => {
     const ids = slides.map((s) => s.id);
     expect(new Set(ids).size).toBe(31);
-    expect(slides.slice(0,16).every(s => !s.status.includes('proposta'))).toBe(true);
+    expect(slides.slice(0,15).every(s => !s.status.includes('proposta'))).toBe(true);
     expect(initiatives.map(i => i.slides)).toEqual([[19,20],[21],[22,23],[24,25],[26],[27],[28]]);
   });
 
@@ -26,12 +26,13 @@ describe('fonte de conteúdo', () => {
 
   it('preserva os números do roteiro', () => {
     const t = (n: number) => slideText(slides[n - 1]);
-    for (const v of ['114', '51', '25', '12', '192']) expect(t(9)).toContain(v);
+    expect(slides[8].title).toBe('Encontros com a categoria');
+    expect(slides.map(slideText).join(' ')).not.toMatch(/Os primeiros meses de trabalho|pedidos pelo WhatsApp/);
     for (const v of ['720', '801', '808', '94', '106', '108', '12.152', '15.492', '16.644', '1.152']) expect(t(6)).toContain(v);
     for (const v of ['746', '1.020']) expect(t(7)).toContain(v);
     for (const v of ['4.405', '4.547', '4.875', '5.271', '866', '19,7%']) expect(t(4)).toContain(v);
-    for (const v of ['21.661', '4.282', '1.786', '241.625']) expect(t(10) + t(15)).toContain(v);
-    for (const v of ['409', '8,4%', '18.020', '15.860', '12,0%', '13.535', '85%']) expect(t(14) + t(5)).toContain(v);
+    for (const v of ['21.661', '4.282', '1.786', '241.625']) expect(t(9) + t(14)).toContain(v);
+    for (const v of ['409', '8,4%', '18.020', '15.860', '12,0%', '13.535', '85%']) expect(t(13) + t(5)).toContain(v);
   });
 
   it('confere a soma mensal e as variações do Instagram', () => {
@@ -41,7 +42,7 @@ describe('fonte de conteúdo', () => {
     expect(sum).toBe(15860);
     expect(slides[2].blocks.find(b => b.key === 'interactions')?.value).toBe(sum.toLocaleString('pt-BR'));
     expect(months.slice(0, 3).reduce((total, d) => total + d.value, 0)).toBe(13535);
-    for (const [, before, after, delta] of slides[13].table!.rows) {
+    for (const [, before, after, delta] of slides[12].table!.rows) {
       const change = (Number(after.replace('.', '')) / Number(before.replace('.', '')) - 1) * 100;
       expect(Number(delta.replace('−','-').replace(',', '.').replace('%', ''))).toBeCloseTo(change, 1);
     }
@@ -73,9 +74,9 @@ describe('fonte de conteúdo', () => {
 describe('percursos', () => {
   it('mantém cada percurso dentro da sua seção', () => {
     expect(percurso('redes', 8)).toEqual([2,3,4,5,6,7]);
-    expect(percurso('entregas', 8)).toEqual([8,9,10,11,12]);
-    expect(percurso('resultados', 8)).toEqual([13,14,15,16]);
-    expect(percurso('projetos-2027', 8)).toEqual([17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]);
+    expect(percurso('entregas', 8)).toEqual([8,9,10,11]);
+    expect(percurso('resultados', 8)).toEqual([12,13,14,15]);
+    expect(percurso('projetos-2027', 8)).toEqual([16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]);
     expect(slides.filter(s => s.layout === 'abertura').map(s => s.title)).toEqual(chapters.map(ch => ch.title));
     for (const slide of slides.slice(1)) expect(slide.tone === 'escuro').toBe(slide.layout === 'abertura');
   });
